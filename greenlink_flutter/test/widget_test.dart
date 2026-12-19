@@ -5,12 +5,18 @@ import 'package:greenlink/core/constants/app_routes.dart';
 import 'package:greenlink/features/demo/demo_session_controller.dart';
 import 'package:greenlink/features/demo/models/demo_persona.dart';
 import 'package:greenlink/features/demo/widgets/demo_banner.dart';
+import 'package:greenlink/features/map_explorer/services/map_config.dart';
 import 'package:greenlink/main.dart';
 import 'package:greenlink/routing/app_router.dart';
 
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+    MapConfig.useFallbackPreview = true;
+  });
+
+  tearDownAll(() {
+    MapConfig.useFallbackPreview = false;
   });
 
   setUp(() {
@@ -75,8 +81,9 @@ void main() {
 
     expect(demoSessionController.isDemoActive, isTrue);
     expect(find.text('DEMO MODE'), findsOneWidget);
-    expect(find.text('Circular Operations Dashboard'), findsOneWidget);
     expect(find.text('Apex Tech Campus Bengaluru'), findsWidgets);
+    expect(find.text('Listed Materials & Pickup Requests'), findsOneWidget);
+    expect(find.text('Business Model'), findsNothing);
 
     // Switch perspective to Recycler via DemoBanner dropdown
     await tester.tap(
@@ -96,14 +103,14 @@ void main() {
     expect(find.text('TerraCore Metals & Polymers'), findsWidgets);
 
     // Sidebar navigation across workspace routes
-    await tester.tap(find.text('Marketplace'));
+    await tester.tap(find.text('Marketplace').first);
     await tester.pumpAndSettle();
     expect(find.text('Recovered Material Marketplace'), findsOneWidget);
 
-    await tester.tap(find.text('Business Model'));
+    await tester.tap(find.text('Organisations').first);
     await tester.pumpAndSettle();
     expect(
-      find.text('Turning Circular Impact Into Sustainable Revenue.'),
+      find.text('Organisation Identity, Capabilities & Facilities'),
       findsOneWidget,
     );
 
@@ -131,7 +138,10 @@ void main() {
     await tester.tap(find.text('Map Explorer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Location-Based Partner Discovery'), findsOneWidget);
+    expect(
+      find.text('Partner, Facility & Material Discovery'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -150,7 +160,10 @@ void main() {
     await tester.tap(find.text('Collections'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Collection Coordination'), findsOneWidget);
+    expect(
+      find.text('Material Reporting & Collection Coordination'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }

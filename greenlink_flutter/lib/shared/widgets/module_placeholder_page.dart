@@ -114,11 +114,11 @@ class ModulePlaceholderPage extends StatelessWidget {
                               onPressed: () => context.go(AppRoutes.dashboard),
                             ),
                           GlButton(
-                            label: 'Explore Business Model',
+                            label: 'Browse Marketplace',
                             variant: GlButtonVariant.outline,
                             icon: Icons.arrow_forward,
                             onPressed: () =>
-                                context.go(AppRoutes.businessModel),
+                                context.go(AppRoutes.marketplace),
                           ),
                         ],
                       ),

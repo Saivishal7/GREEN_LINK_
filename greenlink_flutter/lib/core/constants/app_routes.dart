@@ -19,4 +19,5 @@ abstract final class AppRoutes {
   static const String mapExplorer = '/map';
   static const String businessModel = '/business-model';
   static const String profile = '/profile';
+  static const String notifications = '/notifications';
 }

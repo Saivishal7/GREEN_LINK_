@@ -6,6 +6,8 @@ import '../../core/utils/responsive.dart';
 import '../../features/demo/demo_session_controller.dart';
 import '../../features/demo/models/demo_persona.dart';
 import '../../features/demo/widgets/demo_banner.dart';
+import '../../features/notifications/services/notifications_controller.dart';
+import '../../features/notifications/widgets/notification_preview_dialog.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../theme/app_typography.dart';
@@ -55,11 +57,6 @@ const List<_ShellNavItem> _shellNavItems = [
     icon: Icons.map_outlined,
   ),
   _ShellNavItem(
-    label: 'Business Model',
-    route: AppRoutes.businessModel,
-    icon: Icons.insights_rounded,
-  ),
-  _ShellNavItem(
     label: 'Profile',
     route: AppRoutes.profile,
     icon: Icons.person_outline_rounded,
@@ -80,6 +77,10 @@ class AppShell extends StatelessWidget {
   });
 
   String _pageTitleForLocation(String location) {
+    if (location == AppRoutes.notifications ||
+        location.startsWith('${AppRoutes.notifications}/')) {
+      return 'Notifications';
+    }
     for (final item in _shellNavItems) {
       if (location == item.route || location.startsWith('${item.route}/')) {
         return item.label;
@@ -94,88 +95,9 @@ class AppShell extends StatelessWidget {
   }
 
   void _showNotificationsSheet(BuildContext context) {
-    demoSessionController.markAllNotificationsRead();
     showDialog<void>(
       context: context,
-      builder: (ctx) => Dialog(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 460),
-          child: Padding(
-            padding: const EdgeInsets.all(AppTokens.spaceLg),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Notifications',
-                      style: AppTypography.subheading(fontSize: 22),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(ctx).pop(),
-                      icon: const Icon(Icons.close, color: AppColors.charcoal),
-                    ),
-                  ],
-                ),
-                const Divider(),
-                const SizedBox(height: AppTokens.spaceSm),
-                for (final item in demoSessionController.notifications) ...[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          margin: const EdgeInsets.only(top: 6, right: 10),
-                          decoration: BoxDecoration(
-                            color: item.isUnread
-                                ? AppColors.vermilion
-                                : AppColors.borderSubtle,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.title,
-                                style: AppTypography.label(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                item.subtitle,
-                                style: AppTypography.body(
-                                  color: AppColors.charcoalMuted,
-                                ).copyWith(fontSize: 13),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          item.timestamp,
-                          style: AppTypography.body(
-                            color: AppColors.charcoalSoft,
-                          ).copyWith(fontSize: 11),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(color: AppColors.borderSubtle),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
+      builder: (_) => const NotificationPreviewDialog(),
     );
   }
 
@@ -498,10 +420,14 @@ class _WorkspaceTopBar extends StatelessWidget {
     final isMobile = Responsive.isMobile(context);
 
     return ListenableBuilder(
-      listenable: demoSessionController,
+      listenable: Listenable.merge([
+        demoSessionController,
+        notificationsController,
+      ]),
       builder: (context, _) {
         final org = demoSessionController.activeOrganisation;
-        final unread = demoSessionController.unreadCount;
+        final unread = notificationsController
+            .unreadCountFor(demoSessionController.activePerspective);
 
         return Container(
           padding: EdgeInsets.symmetric(
@@ -591,6 +517,7 @@ class _WorkspaceTopBar extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   IconButton(
+                    key: const Key('appshell_notifications_btn'),
                     tooltip: 'Notifications',
                     onPressed: onNotificationsTap,
                     style: IconButton.styleFrom(
@@ -628,6 +555,7 @@ class _WorkspaceTopBar extends StatelessWidget {
                         ),
                         child: Text(
                           '$unread',
+                          key: const Key('appshell_unread_badge'),
                           style: AppTypography.eyebrow(color: AppColors.white)
                               .copyWith(fontSize: 10),
                         ),
