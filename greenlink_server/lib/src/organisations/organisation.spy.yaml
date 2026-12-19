@@ -1,0 +1,35 @@
+class: Organisation
+table: organisation
+fields:
+  name: String
+  organisationType: OrganisationType
+  registrationNumber: String?
+  description: String?
+  contactEmail: String
+  contactPhone: String?
+  website: String?
+  verificationStatus: VerificationStatus, default=pending
+  verificationNotes: String?
+  verifiedAt: DateTime?
+  verifiedById: int?, relation(parent=user_profile, onDelete=SetNull)
+  createdById: int, relation(parent=user_profile, onDelete=Restrict)
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+  members: List<OrganisationMember>?, relation(name=org_members)
+  capabilities: List<OrganisationCapability>?, relation(name=org_capabilities)
+  materials: List<OrganisationMaterial>?, relation(name=org_materials)
+  locations: List<OrganisationLocation>?, relation(name=org_locations)
+
+indexes:
+  organisation_name_idx:
+    fields: name
+  organisation_reg_num_idx:
+    fields: registrationNumber
+    unique: true
+  organisation_verification_idx:
+    fields: verificationStatus
+  organisation_type_idx:
+    fields: organisationType
+  organisation_created_by_idx:
+    fields: createdById

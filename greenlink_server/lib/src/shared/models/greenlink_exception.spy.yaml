@@ -1,0 +1,4 @@
+exception: GreenLinkException
+fields:
+  message: String
+  code: ErrorCode

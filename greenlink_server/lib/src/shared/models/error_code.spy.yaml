@@ -1,0 +1,7 @@
+enum: ErrorCode
+values:
+  - validationError
+  - unauthorized
+  - forbidden
+  - notFound
+  - conflict

@@ -15,6 +15,30 @@ import 'dart:async' as _ida;
 import 'dart:io' as _idi;
 import 'package:greenlink_server/src/generated/greetings/greeting.dart'
     as _img56nfb;
+import 'package:greenlink_server/src/generated/organisations/organisation.dart'
+    as _il0l0n96;
+import 'package:greenlink_server/src/generated/organisations/organisation_capability.dart'
+    as _iu6845wa;
+import 'package:greenlink_server/src/generated/organisations/organisation_location.dart'
+    as _id8rhg4x;
+import 'package:greenlink_server/src/generated/organisations/organisation_material.dart'
+    as _ib3bmlek;
+import 'package:greenlink_server/src/generated/organisations/organisation_member.dart'
+    as _ivpk342a;
+import 'package:greenlink_server/src/generated/shared/models/capability_type.dart'
+    as _ib26r4d3;
+import 'package:greenlink_server/src/generated/shared/models/location_type.dart'
+    as _iip3k6p6;
+import 'package:greenlink_server/src/generated/shared/models/material_category.dart'
+    as _ir9i0irv;
+import 'package:greenlink_server/src/generated/shared/models/organisation_role.dart'
+    as _ij34ow9o;
+import 'package:greenlink_server/src/generated/shared/models/organisation_type.dart'
+    as _ix5zos93;
+import 'package:greenlink_server/src/generated/shared/models/verification_status.dart'
+    as _ijj17tio;
+import 'package:greenlink_server/src/generated/users/user_profile.dart'
+    as _iweaidqd;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -159,6 +183,12 @@ class TestEndpoints {
   late final _JwtRefreshEndpoint jwtRefresh;
 
   late final _GreetingEndpoint greeting;
+
+  late final _OrganisationAdminEndpoint organisationAdmin;
+
+  late final _OrganisationEndpoint organisation;
+
+  late final _UserProfileEndpoint userProfile;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -177,6 +207,18 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    organisationAdmin = _OrganisationAdminEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    organisation = _OrganisationEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    userProfile = _UserProfileEndpoint(
       endpoints,
       serializationManager,
     );
@@ -667,6 +709,750 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_img56nfb.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _OrganisationAdminEndpoint {
+  _OrganisationAdminEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_il0l0n96.Organisation>> listOrganisations(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required _ijj17tio.VerificationStatus status,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisationAdmin',
+            method: 'listOrganisations',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisationAdmin',
+          methodName: 'listOrganisations',
+          parameters: _ist.testObjectToJson({'status': status}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_il0l0n96.Organisation>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_il0l0n96.Organisation> verifyOrganisation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required _ijj17tio.VerificationStatus decision,
+    String? verificationNotes,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisationAdmin',
+            method: 'verifyOrganisation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisationAdmin',
+          methodName: 'verifyOrganisation',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'decision': decision,
+            'verificationNotes': verificationNotes,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_il0l0n96.Organisation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _OrganisationEndpoint {
+  _OrganisationEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_il0l0n96.Organisation> createOrganisation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required String name,
+    required _ix5zos93.OrganisationType organisationType,
+    required String contactEmail,
+    String? registrationNumber,
+    String? description,
+    String? contactPhone,
+    String? website,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'createOrganisation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'createOrganisation',
+          parameters: _ist.testObjectToJson({
+            'name': name,
+            'organisationType': organisationType,
+            'contactEmail': contactEmail,
+            'registrationNumber': registrationNumber,
+            'description': description,
+            'contactPhone': contactPhone,
+            'website': website,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_il0l0n96.Organisation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_il0l0n96.Organisation> getOrganisation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int organisationId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'getOrganisation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'getOrganisation',
+          parameters: _ist.testObjectToJson({'organisationId': organisationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_il0l0n96.Organisation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_il0l0n96.Organisation>> listMyOrganisations(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'listMyOrganisations',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'listMyOrganisations',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_il0l0n96.Organisation>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_il0l0n96.Organisation>> listVerifiedOrganisations(
+    _ist.TestSessionBuilder sessionBuilder, {
+    _ix5zos93.OrganisationType? organisationType,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'listVerifiedOrganisations',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'listVerifiedOrganisations',
+          parameters: _ist.testObjectToJson({
+            'organisationType': organisationType,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_il0l0n96.Organisation>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivpk342a.OrganisationMember> addMember(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required int targetUserProfileId,
+    required _ij34ow9o.OrganisationRole role,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'addMember',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'addMember',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'targetUserProfileId': targetUserProfileId,
+            'role': role,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivpk342a.OrganisationMember>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivpk342a.OrganisationMember> updateMemberRole(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required int targetUserProfileId,
+    required _ij34ow9o.OrganisationRole newRole,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'updateMemberRole',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'updateMemberRole',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'targetUserProfileId': targetUserProfileId,
+            'newRole': newRole,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivpk342a.OrganisationMember>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ivpk342a.OrganisationMember> removeMember(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required int targetUserProfileId,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'removeMember',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'removeMember',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'targetUserProfileId': targetUserProfileId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivpk342a.OrganisationMember>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iu6845wa.OrganisationCapability> assignCapability(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required _ib26r4d3.CapabilityType capability,
+    String? notes,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'assignCapability',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'assignCapability',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'capability': capability,
+            'notes': notes,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iu6845wa.OrganisationCapability>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iu6845wa.OrganisationCapability> setCapabilityActive(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required _ib26r4d3.CapabilityType capability,
+    required bool isActive,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'setCapabilityActive',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'setCapabilityActive',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'capability': capability,
+            'isActive': isActive,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iu6845wa.OrganisationCapability>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ib3bmlek.OrganisationMaterial> assignMaterial(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required _ir9i0irv.MaterialCategory materialCategory,
+    String? notes,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'assignMaterial',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'assignMaterial',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'materialCategory': materialCategory,
+            'notes': notes,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib3bmlek.OrganisationMaterial>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ib3bmlek.OrganisationMaterial> setMaterialActive(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required _ir9i0irv.MaterialCategory materialCategory,
+    required bool isActive,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'setMaterialActive',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'setMaterialActive',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'materialCategory': materialCategory,
+            'isActive': isActive,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib3bmlek.OrganisationMaterial>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_id8rhg4x.OrganisationLocation> addLocation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int organisationId,
+    required String label,
+    required _iip3k6p6.LocationType locationType,
+    required String addressLine1,
+    String? addressLine2,
+    required String city,
+    required String state,
+    required String postalCode,
+    required String country,
+    double? latitude,
+    double? longitude,
+    double? serviceRadiusKm,
+    required bool isPrimary,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'addLocation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'addLocation',
+          parameters: _ist.testObjectToJson({
+            'organisationId': organisationId,
+            'label': label,
+            'locationType': locationType,
+            'addressLine1': addressLine1,
+            'addressLine2': addressLine2,
+            'city': city,
+            'state': state,
+            'postalCode': postalCode,
+            'country': country,
+            'latitude': latitude,
+            'longitude': longitude,
+            'serviceRadiusKm': serviceRadiusKm,
+            'isPrimary': isPrimary,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_id8rhg4x.OrganisationLocation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_id8rhg4x.OrganisationLocation> updateLocation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int locationId,
+    String? label,
+    _iip3k6p6.LocationType? locationType,
+    String? addressLine1,
+    String? addressLine2,
+    String? city,
+    String? state,
+    String? postalCode,
+    String? country,
+    double? latitude,
+    double? longitude,
+    double? serviceRadiusKm,
+    bool? isPrimary,
+    bool? isActive,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'updateLocation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'updateLocation',
+          parameters: _ist.testObjectToJson({
+            'locationId': locationId,
+            'label': label,
+            'locationType': locationType,
+            'addressLine1': addressLine1,
+            'addressLine2': addressLine2,
+            'city': city,
+            'state': state,
+            'postalCode': postalCode,
+            'country': country,
+            'latitude': latitude,
+            'longitude': longitude,
+            'serviceRadiusKm': serviceRadiusKm,
+            'isPrimary': isPrimary,
+            'isActive': isActive,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_id8rhg4x.OrganisationLocation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_id8rhg4x.OrganisationLocation>> listLocations(
+    _ist.TestSessionBuilder sessionBuilder,
+    int organisationId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'organisation',
+            method: 'listLocations',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'organisation',
+          methodName: 'listLocations',
+          parameters: _ist.testObjectToJson({'organisationId': organisationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_id8rhg4x.OrganisationLocation>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _UserProfileEndpoint {
+  _UserProfileEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iweaidqd.UserProfile> createProfile(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? phone,
+    String? preferredMode,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'createProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'createProfile',
+          parameters: _ist.testObjectToJson({
+            'phone': phone,
+            'preferredMode': preferredMode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iweaidqd.UserProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iweaidqd.UserProfile> getMyProfile(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'getMyProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'getMyProfile',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iweaidqd.UserProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iweaidqd.UserProfile> updateMyProfile(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? phone,
+    String? preferredMode,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'updateMyProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'updateMyProfile',
+          parameters: _ist.testObjectToJson({
+            'phone': phone,
+            'preferredMode': preferredMode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iweaidqd.UserProfile>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

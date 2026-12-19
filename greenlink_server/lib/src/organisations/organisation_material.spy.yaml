@@ -1,0 +1,15 @@
+class: OrganisationMaterial
+table: organisation_material
+fields:
+  organisation: Organisation?, relation(name=org_materials, onDelete=Cascade)
+  materialCategory: MaterialCategory
+  isActive: bool, default=true
+  notes: String?
+  createdAt: DateTime, default=now
+
+indexes:
+  org_material_unique_idx:
+    fields: organisationId, materialCategory
+    unique: true
+  org_material_category_idx:
+    fields: materialCategory, isActive

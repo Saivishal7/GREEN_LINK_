@@ -1,0 +1,10 @@
+enum: CapabilityType
+values:
+  - collection
+  - segregation
+  - repair
+  - refurbishment
+  - dismantling
+  - recycling
+  - manufacturing
+  - materialPurchase

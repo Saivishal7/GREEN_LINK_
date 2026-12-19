@@ -1,0 +1,29 @@
+class: OrganisationLocation
+table: organisation_location
+fields:
+  organisation: Organisation?, relation(name=org_locations, onDelete=Cascade)
+  label: String
+  locationType: LocationType
+  addressLine1: String
+  addressLine2: String?
+  city: String
+  state: String
+  postalCode: String
+  country: String
+  latitude: double?
+  longitude: double?
+  serviceRadiusKm: double?
+  isPrimary: bool, default=false
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  org_location_org_idx:
+    fields: organisationId
+  org_location_city_state_idx:
+    fields: city, state
+  org_location_geo_idx:
+    fields: latitude, longitude
+  org_location_type_idx:
+    fields: locationType, isActive

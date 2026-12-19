@@ -1,0 +1,8 @@
+enum: LocationType
+values:
+  - headquarters
+  - pickupSite
+  - collectionHub
+  - sortingFacility
+  - recoveryPlant
+  - warehouse
