@@ -1,0 +1,15 @@
+class: UserProfile
+table: user_profile
+fields:
+  ### The authenticated Serverpod AuthUser this profile belongs to.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  phone: String?
+  preferredMode: String?
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  user_profile_auth_user_idx:
+    fields: authUserId
+    unique: true

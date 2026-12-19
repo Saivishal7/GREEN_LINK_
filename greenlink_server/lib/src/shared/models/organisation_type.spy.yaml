@@ -1,0 +1,5 @@
+enum: OrganisationType
+values:
+  - provider
+  - partner
+  - both

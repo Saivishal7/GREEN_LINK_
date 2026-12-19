@@ -13,6 +13,30 @@
 import 'dart:async' as _ida;
 import 'package:greenlink_client/src/protocol/greetings/greeting.dart'
     as _ix6e8bva;
+import 'package:greenlink_client/src/protocol/organisations/organisation.dart'
+    as _ibxrhw2v;
+import 'package:greenlink_client/src/protocol/organisations/organisation_capability.dart'
+    as _iuti0xod;
+import 'package:greenlink_client/src/protocol/organisations/organisation_location.dart'
+    as _idc906q2;
+import 'package:greenlink_client/src/protocol/organisations/organisation_material.dart'
+    as _ic8lv60t;
+import 'package:greenlink_client/src/protocol/organisations/organisation_member.dart'
+    as _ic9pgojt;
+import 'package:greenlink_client/src/protocol/shared/models/capability_type.dart'
+    as _ixykp5ws;
+import 'package:greenlink_client/src/protocol/shared/models/location_type.dart'
+    as _iw0o7w5r;
+import 'package:greenlink_client/src/protocol/shared/models/material_category.dart'
+    as _iwthyz98;
+import 'package:greenlink_client/src/protocol/shared/models/organisation_role.dart'
+    as _i8b3196m;
+import 'package:greenlink_client/src/protocol/shared/models/organisation_type.dart'
+    as _ieaehzd0;
+import 'package:greenlink_client/src/protocol/shared/models/verification_status.dart'
+    as _ix0rmnv3;
+import 'package:greenlink_client/src/protocol/users/user_profile.dart'
+    as _iem0cz2e;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -370,6 +394,324 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// Admin-only endpoint for reviewing and verifying organisations.
+/// {@category Endpoint}
+class EndpointOrganisationAdmin extends _isc.EndpointRef {
+  EndpointOrganisationAdmin(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'organisationAdmin';
+
+  /// Lists organisations filtered by [status] (defaults to `pending`).
+  _ida.Future<List<_ibxrhw2v.Organisation>> listOrganisations({
+    required _ix0rmnv3.VerificationStatus status,
+  }) => caller.callServerEndpoint<List<_ibxrhw2v.Organisation>>(
+    'organisationAdmin',
+    'listOrganisations',
+    {'status': status},
+  );
+
+  /// Verifies or rejects an organisation.
+  _ida.Future<_ibxrhw2v.Organisation> verifyOrganisation({
+    required int organisationId,
+    required _ix0rmnv3.VerificationStatus decision,
+    String? verificationNotes,
+  }) => caller.callServerEndpoint<_ibxrhw2v.Organisation>(
+    'organisationAdmin',
+    'verifyOrganisation',
+    {
+      'organisationId': organisationId,
+      'decision': decision,
+      'verificationNotes': verificationNotes,
+    },
+  );
+}
+
+/// Endpoint for organisation registration, membership, capabilities,
+/// materials, and locations.
+/// {@category Endpoint}
+class EndpointOrganisation extends _isc.EndpointRef {
+  EndpointOrganisation(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'organisation';
+
+  /// Creates a new [Organisation] in `pending` status with the caller as owner.
+  _ida.Future<_ibxrhw2v.Organisation> createOrganisation({
+    required String name,
+    required _ieaehzd0.OrganisationType organisationType,
+    required String contactEmail,
+    String? registrationNumber,
+    String? description,
+    String? contactPhone,
+    String? website,
+  }) => caller.callServerEndpoint<_ibxrhw2v.Organisation>(
+    'organisation',
+    'createOrganisation',
+    {
+      'name': name,
+      'organisationType': organisationType,
+      'contactEmail': contactEmail,
+      'registrationNumber': registrationNumber,
+      'description': description,
+      'contactPhone': contactPhone,
+      'website': website,
+    },
+  );
+
+  /// Gets an organisation with its capabilities, materials, and locations.
+  _ida.Future<_ibxrhw2v.Organisation> getOrganisation(int organisationId) =>
+      caller.callServerEndpoint<_ibxrhw2v.Organisation>(
+        'organisation',
+        'getOrganisation',
+        {'organisationId': organisationId},
+      );
+
+  /// Lists organisations where the caller is an active member.
+  _ida.Future<List<_ibxrhw2v.Organisation>> listMyOrganisations() =>
+      caller.callServerEndpoint<List<_ibxrhw2v.Organisation>>(
+        'organisation',
+        'listMyOrganisations',
+        {},
+      );
+
+  /// Lists verified, active organisations for discovery.
+  _ida.Future<List<_ibxrhw2v.Organisation>> listVerifiedOrganisations({
+    _ieaehzd0.OrganisationType? organisationType,
+  }) => caller.callServerEndpoint<List<_ibxrhw2v.Organisation>>(
+    'organisation',
+    'listVerifiedOrganisations',
+    {'organisationType': organisationType},
+  );
+
+  /// Adds a member to an organisation.
+  _ida.Future<_ic9pgojt.OrganisationMember> addMember({
+    required int organisationId,
+    required int targetUserProfileId,
+    required _i8b3196m.OrganisationRole role,
+  }) => caller.callServerEndpoint<_ic9pgojt.OrganisationMember>(
+    'organisation',
+    'addMember',
+    {
+      'organisationId': organisationId,
+      'targetUserProfileId': targetUserProfileId,
+      'role': role,
+    },
+  );
+
+  /// Updates an existing member's role.
+  _ida.Future<_ic9pgojt.OrganisationMember> updateMemberRole({
+    required int organisationId,
+    required int targetUserProfileId,
+    required _i8b3196m.OrganisationRole newRole,
+  }) => caller.callServerEndpoint<_ic9pgojt.OrganisationMember>(
+    'organisation',
+    'updateMemberRole',
+    {
+      'organisationId': organisationId,
+      'targetUserProfileId': targetUserProfileId,
+      'newRole': newRole,
+    },
+  );
+
+  /// Deactivates a member from an organisation.
+  _ida.Future<_ic9pgojt.OrganisationMember> removeMember({
+    required int organisationId,
+    required int targetUserProfileId,
+  }) => caller.callServerEndpoint<_ic9pgojt.OrganisationMember>(
+    'organisation',
+    'removeMember',
+    {
+      'organisationId': organisationId,
+      'targetUserProfileId': targetUserProfileId,
+    },
+  );
+
+  /// Assigns or reactivates a capability for an organisation.
+  _ida.Future<_iuti0xod.OrganisationCapability> assignCapability({
+    required int organisationId,
+    required _ixykp5ws.CapabilityType capability,
+    String? notes,
+  }) => caller.callServerEndpoint<_iuti0xod.OrganisationCapability>(
+    'organisation',
+    'assignCapability',
+    {
+      'organisationId': organisationId,
+      'capability': capability,
+      'notes': notes,
+    },
+  );
+
+  /// Activates or deactivates an organisation capability.
+  _ida.Future<_iuti0xod.OrganisationCapability> setCapabilityActive({
+    required int organisationId,
+    required _ixykp5ws.CapabilityType capability,
+    required bool isActive,
+  }) => caller.callServerEndpoint<_iuti0xod.OrganisationCapability>(
+    'organisation',
+    'setCapabilityActive',
+    {
+      'organisationId': organisationId,
+      'capability': capability,
+      'isActive': isActive,
+    },
+  );
+
+  /// Assigns or reactivates a supported material category for an organisation.
+  _ida.Future<_ic8lv60t.OrganisationMaterial> assignMaterial({
+    required int organisationId,
+    required _iwthyz98.MaterialCategory materialCategory,
+    String? notes,
+  }) => caller.callServerEndpoint<_ic8lv60t.OrganisationMaterial>(
+    'organisation',
+    'assignMaterial',
+    {
+      'organisationId': organisationId,
+      'materialCategory': materialCategory,
+      'notes': notes,
+    },
+  );
+
+  /// Activates or deactivates a supported material category.
+  _ida.Future<_ic8lv60t.OrganisationMaterial> setMaterialActive({
+    required int organisationId,
+    required _iwthyz98.MaterialCategory materialCategory,
+    required bool isActive,
+  }) => caller.callServerEndpoint<_ic8lv60t.OrganisationMaterial>(
+    'organisation',
+    'setMaterialActive',
+    {
+      'organisationId': organisationId,
+      'materialCategory': materialCategory,
+      'isActive': isActive,
+    },
+  );
+
+  /// Adds a physical location to an organisation.
+  _ida.Future<_idc906q2.OrganisationLocation> addLocation({
+    required int organisationId,
+    required String label,
+    required _iw0o7w5r.LocationType locationType,
+    required String addressLine1,
+    String? addressLine2,
+    required String city,
+    required String state,
+    required String postalCode,
+    required String country,
+    double? latitude,
+    double? longitude,
+    double? serviceRadiusKm,
+    required bool isPrimary,
+  }) => caller.callServerEndpoint<_idc906q2.OrganisationLocation>(
+    'organisation',
+    'addLocation',
+    {
+      'organisationId': organisationId,
+      'label': label,
+      'locationType': locationType,
+      'addressLine1': addressLine1,
+      'addressLine2': addressLine2,
+      'city': city,
+      'state': state,
+      'postalCode': postalCode,
+      'country': country,
+      'latitude': latitude,
+      'longitude': longitude,
+      'serviceRadiusKm': serviceRadiusKm,
+      'isPrimary': isPrimary,
+    },
+  );
+
+  /// Updates an existing organisation location.
+  _ida.Future<_idc906q2.OrganisationLocation> updateLocation({
+    required int locationId,
+    String? label,
+    _iw0o7w5r.LocationType? locationType,
+    String? addressLine1,
+    String? addressLine2,
+    String? city,
+    String? state,
+    String? postalCode,
+    String? country,
+    double? latitude,
+    double? longitude,
+    double? serviceRadiusKm,
+    bool? isPrimary,
+    bool? isActive,
+  }) => caller.callServerEndpoint<_idc906q2.OrganisationLocation>(
+    'organisation',
+    'updateLocation',
+    {
+      'locationId': locationId,
+      'label': label,
+      'locationType': locationType,
+      'addressLine1': addressLine1,
+      'addressLine2': addressLine2,
+      'city': city,
+      'state': state,
+      'postalCode': postalCode,
+      'country': country,
+      'latitude': latitude,
+      'longitude': longitude,
+      'serviceRadiusKm': serviceRadiusKm,
+      'isPrimary': isPrimary,
+      'isActive': isActive,
+    },
+  );
+
+  /// Lists active locations for an organisation.
+  _ida.Future<List<_idc906q2.OrganisationLocation>> listLocations(
+    int organisationId,
+  ) => caller.callServerEndpoint<List<_idc906q2.OrganisationLocation>>(
+    'organisation',
+    'listLocations',
+    {'organisationId': organisationId},
+  );
+}
+
+/// Endpoint for managing the authenticated user's GreenLink profile.
+/// {@category Endpoint}
+class EndpointUserProfile extends _isc.EndpointRef {
+  EndpointUserProfile(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userProfile';
+
+  /// Creates the caller's [UserProfile] linked to their Serverpod auth user.
+  _ida.Future<_iem0cz2e.UserProfile> createProfile({
+    String? phone,
+    String? preferredMode,
+  }) => caller.callServerEndpoint<_iem0cz2e.UserProfile>(
+    'userProfile',
+    'createProfile',
+    {
+      'phone': phone,
+      'preferredMode': preferredMode,
+    },
+  );
+
+  /// Returns the caller's [UserProfile].
+  _ida.Future<_iem0cz2e.UserProfile> getMyProfile() =>
+      caller.callServerEndpoint<_iem0cz2e.UserProfile>(
+        'userProfile',
+        'getMyProfile',
+        {},
+      );
+
+  /// Updates the caller's [UserProfile] contact/UI preference fields.
+  _ida.Future<_iem0cz2e.UserProfile> updateMyProfile({
+    String? phone,
+    String? preferredMode,
+  }) => caller.callServerEndpoint<_iem0cz2e.UserProfile>(
+    'userProfile',
+    'updateMyProfile',
+    {
+      'phone': phone,
+      'preferredMode': preferredMode,
+    },
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -414,6 +756,13 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointOrganisationAdmin organisationAdmin =
+      EndpointOrganisationAdmin(this);
+
+  late final EndpointOrganisation organisation = EndpointOrganisation(this);
+
+  late final EndpointUserProfile userProfile = EndpointUserProfile(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -421,6 +770,9 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'organisationAdmin': organisationAdmin,
+    'organisation': organisation,
+    'userProfile': userProfile,
   };
 
   @override

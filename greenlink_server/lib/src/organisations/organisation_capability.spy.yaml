@@ -1,0 +1,15 @@
+class: OrganisationCapability
+table: organisation_capability
+fields:
+  organisation: Organisation?, relation(name=org_capabilities, onDelete=Cascade)
+  capability: CapabilityType
+  isActive: bool, default=true
+  notes: String?
+  createdAt: DateTime, default=now
+
+indexes:
+  org_capability_unique_idx:
+    fields: organisationId, capability
+    unique: true
+  org_capability_type_idx:
+    fields: capability, isActive

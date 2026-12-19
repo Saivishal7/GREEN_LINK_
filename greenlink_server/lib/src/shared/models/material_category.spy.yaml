@@ -1,0 +1,8 @@
+enum: MaterialCategory
+values:
+  - eWaste
+  - automotiveParts
+  - tyres
+  - wood
+  - glass
+  - plastic
