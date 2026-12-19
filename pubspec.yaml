@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - greenlink_client
+  - greenlink_server
+  - greenlink_flutter
+

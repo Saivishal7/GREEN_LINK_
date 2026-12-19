@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: greenlink
+      POSTGRES_PASSWORD: "p8bzPAAO8B-HVUucmCbplvFp2kzdTUIw"
+    volumes:
+      - greenlink_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "Y761uCM3vUu15cbigNotWFvvBXZWw8v5"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: greenlink_test
+      POSTGRES_PASSWORD: "P6eN3l3Na_6gSWq7DIw2oQ-TZ3iVbP57"
+    volumes:
+      - greenlink_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "ARAaUpyEAJA5T1FaBXRa2ebztDjnJ0ek"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  greenlink_data:
+  greenlink_test_data:
