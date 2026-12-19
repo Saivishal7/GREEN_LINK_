@@ -44,7 +44,7 @@ class DashboardQuickActions extends StatelessWidget {
         Text(
           'QUICK ACTIONS',
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 11),
+              .copyWith(fontSize: 12.5),
         ),
         const SizedBox(height: AppTokens.spaceSm),
         LayoutBuilder(

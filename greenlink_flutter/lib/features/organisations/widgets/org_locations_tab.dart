@@ -276,7 +276,7 @@ class _FacilityDialogState extends State<_FacilityDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'FACILITY TYPE',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<FacilityType>(
@@ -343,7 +343,7 @@ class _FacilityDialogState extends State<_FacilityDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'OPERATIONAL STATUS',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<FacilityOperationalStatus>(
@@ -360,7 +360,7 @@ class _FacilityDialogState extends State<_FacilityDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'SUPPORTED CAPABILITIES',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 8),
                 Wrap(

@@ -18,6 +18,8 @@ import '../features/onboarding/pages/organisation_onboarding_page.dart';
 import '../features/organisations/pages/organisations_page.dart';
 import '../features/profile/pages/profile_page.dart';
 import '../features/recovery/pages/recovery_page.dart';
+import '../features/repairs/pages/household_repairs_page.dart';
+import '../features/rewards/pages/green_rewards_page.dart';
 import '../shared/layouts/app_shell.dart';
 
 /// Application GoRouter configuration with ShellRoute for the workspace modules.
@@ -117,6 +119,14 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.notifications,
           builder: (context, state) => const NotificationsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.rewards,
+          builder: (context, state) => const GreenRewardsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.repairs,
+          builder: (context, state) => const HouseholdRepairsPage(),
         ),
       ],
     ),

@@ -44,7 +44,10 @@ abstract final class AppTheme {
           horizontal: 16,
           vertical: 14,
         ),
-        labelStyle: AppTypography.label(color: AppColors.charcoalMuted),
+        labelStyle: AppTypography.label(
+          fontSize: 14,
+          color: AppColors.charcoalMuted,
+        ),
         hintStyle: AppTypography.body(color: AppColors.charcoalSoft),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppTokens.radiusSm),

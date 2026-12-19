@@ -41,7 +41,7 @@ void main() {
 
       expect(find.text('Recovered Material Marketplace'), findsOneWidget);
       expect(
-        find.text('SHOWING 11 RECOVERED MATERIAL LOTS (SIMULATED)'),
+        find.text('SHOWING 11 RECOVERED MATERIAL LOTS'),
         findsOneWidget,
       );
       expect(
@@ -56,7 +56,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text('SHOWING 1 RECOVERED MATERIAL LOTS (SIMULATED)'),
+        find.text('SHOWING 1 RECOVERED MATERIAL LOTS'),
         findsOneWidget,
       );
       expect(

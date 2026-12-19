@@ -51,21 +51,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Reset Password',
-                      style: AppTypography.subheading(fontSize: 24),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const GlStatusBadge(
-                    label: 'Mock Preview',
-                    tone: GlBadgeTone.ivory,
-                  ),
-                ],
+              Text(
+                'Reset Password',
+                style: AppTypography.subheading(fontSize: 24),
               ),
               const SizedBox(height: AppTokens.spaceLg),
               GlTextField(
@@ -108,7 +96,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     border: Border.all(color: AppColors.success),
                   ),
                   child: Text(
-                    'Password updated (mock preview). You can now return to Sign In.',
+                    'Password updated. You can now return to Sign In.',
                     style: AppTypography.label(
                       fontSize: 13,
                       color: AppColors.success,

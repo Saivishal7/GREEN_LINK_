@@ -43,7 +43,7 @@ class ProfilePage extends StatelessWidget {
                     eyebrow: 'Account • Profile',
                     title: 'User Profile & Preferences',
                     subtitle:
-                        'Manage your personal identity, notification preferences, active organisation context, and simulated security controls.',
+                        'Manage your personal identity, notification preferences, active organisation context, and session security.',
                   ),
                   const SizedBox(height: AppTokens.spaceLg),
                   ProfilePersonalSection(

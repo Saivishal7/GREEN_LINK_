@@ -84,21 +84,9 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Create Account',
-                      style: AppTypography.subheading(fontSize: 24),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const GlStatusBadge(
-                    label: 'Mock Preview',
-                    tone: GlBadgeTone.ivory,
-                  ),
-                ],
+              Text(
+                'Create Account',
+                style: AppTypography.subheading(fontSize: 24),
               ),
               const SizedBox(height: AppTokens.spaceLg),
               GlTextField(

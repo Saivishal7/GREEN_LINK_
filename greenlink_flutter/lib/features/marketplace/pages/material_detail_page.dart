@@ -69,8 +69,8 @@ class MaterialDetailPage extends StatelessWidget {
               SnackBar(
                 content: Text(
                   isPurchase
-                      ? 'Demo Mode: Purchase request ${enquiry.id} submitted (simulated).'
-                      : 'Demo Mode: Enquiry ${enquiry.id} sent to ${listing.sellerOrgName}.',
+                      ? 'Purchase request ${enquiry.id} submitted.'
+                      : 'Enquiry ${enquiry.id} sent to ${listing.sellerOrgName}.',
                 ),
               ),
             );
@@ -201,16 +201,18 @@ class _MainSpecsColumn extends StatelessWidget {
                   fontSize: Responsive.isMobile(context) ? 26 : 34,
                 ),
               ),
-              const SizedBox(height: AppTokens.spaceSm),
-              Text(
-                listing.description,
-                style: AppTypography.bodyLarge(color: AppColors.charcoalMuted),
-              ),
+              if (listing.description.trim().isNotEmpty) ...[
+                const SizedBox(height: AppTokens.spaceSm),
+                Text(
+                  listing.description,
+                  style: AppTypography.bodyLarge(color: AppColors.charcoalMuted),
+                ),
+              ],
               const SizedBox(height: AppTokens.spaceLg),
               Text(
-                'VISUAL INSPECTION GALLERY (SIMULATED)',
+                'VISUAL INSPECTION GALLERY',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: AppTokens.spaceSm),
               Wrap(
@@ -244,7 +246,7 @@ class _MainSpecsColumn extends StatelessWidget {
                             label,
                             textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTypography.label(fontSize: 11),
+                            style: AppTypography.label(fontSize: 12.5),
                           ),
                         ],
                       ),
@@ -263,7 +265,7 @@ class _MainSpecsColumn extends StatelessWidget {
               Text(
                 'QUALITY, PROVENANCE & CERTIFICATIONS',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: AppTokens.spaceMd),
               _SpecRow(label: 'Listing ID', value: listing.id),
@@ -344,7 +346,7 @@ class _ActionAndSellerColumn extends StatelessWidget {
               Text(
                 'INDICATIVE PRICING & QUANTITY',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: AppTokens.spaceSm),
               Text(
@@ -408,7 +410,7 @@ class _ActionAndSellerColumn extends StatelessWidget {
               Text(
                 'SELLER ORGANISATION & FACILITY',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: AppTokens.spaceSm),
               Text(

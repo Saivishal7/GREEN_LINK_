@@ -53,7 +53,7 @@ class _ProfileSecuritySectionState extends State<ProfileSecuritySection> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'Password change simulated in Demo Mode (not connected to Serverpod auth).',
+          'Password updated.',
         ),
       ),
     );
@@ -78,7 +78,7 @@ class _ProfileSecuritySectionState extends State<ProfileSecuritySection> {
                 style: AppTypography.subheading(fontSize: 20),
               ),
               const GlStatusBadge(
-                label: 'Simulated Auth UI',
+                label: 'Session Security',
                 tone: GlBadgeTone.blush,
               ),
             ],
@@ -186,7 +186,7 @@ class _ProfileSecuritySectionState extends State<ProfileSecuritySection> {
           Text(
             'ACTIVE SESSIONS (${widget.sessions.length})',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 11),
+                .copyWith(fontSize: 12.5),
           ),
           const SizedBox(height: 8),
           for (final session in widget.sessions) ...[
@@ -239,7 +239,7 @@ class _ProfileSecuritySectionState extends State<ProfileSecuritySection> {
                         widget.onRevokeSession(session.id);
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Session revoked in Demo Mode.'),
+                            content: Text('Session revoked.'),
                           ),
                         );
                       },

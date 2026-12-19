@@ -53,6 +53,7 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
 
   late MaterialCategory _category;
   late ProcessingStatus _processingStatus;
+  GlPickedImage? _photo;
   SelectedLocationResult? _pickedLocation;
 
   @override
@@ -212,7 +213,7 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'CATEGORY',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<MaterialCategory>(
@@ -230,10 +231,16 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                 GlTextField(
                   key: const Key('listing_desc_field'),
                   controller: _descCtrl,
-                  label: 'Description',
+                  label: 'Description (Optional)',
+                  hintText: 'Optional notes on lot condition or packaging',
                   maxLines: 2,
-                  validator: (v) =>
-                      AuthValidators.requiredField(v, 'Description'),
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+                GlImagePickerField(
+                  label: 'Listing Photo',
+                  helperText: 'Optional: take a photo or choose from gallery.',
+                  value: _photo,
+                  onChanged: (img) => setState(() => _photo = img),
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 Row(
@@ -288,7 +295,7 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'PROCESSING STATUS',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<ProcessingStatus>(

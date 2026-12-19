@@ -178,7 +178,7 @@ class _StatChip extends StatelessWidget {
         Text(
           label,
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 10),
+              .copyWith(fontSize: 12),
         ),
         const SizedBox(height: 2),
         Text(value, style: AppTypography.metric(fontSize: 24)),
@@ -202,7 +202,7 @@ class _ContactDetailsCard extends StatelessWidget {
           Text(
             'CONTACT & ADDRESS',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: AppTokens.spaceMd),
           _InfoRow(label: 'Email', value: profile.email),
@@ -234,7 +234,7 @@ class _ActiveCapabilitiesCard extends StatelessWidget {
           Text(
             'ACTIVE CAPABILITIES',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: AppTokens.spaceMd),
           Wrap(

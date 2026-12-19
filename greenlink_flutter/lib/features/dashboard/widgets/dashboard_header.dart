@@ -75,7 +75,7 @@ class DashboardHeader extends StatelessWidget {
                   ),
                   if (isDemoActive)
                     const GlStatusBadge(
-                      label: 'Simulated Data',
+                      label: 'Active Organisation',
                       tone: GlBadgeTone.mustard,
                     ),
                 ],
@@ -83,7 +83,7 @@ class DashboardHeader extends StatelessWidget {
               Text(
                 '${_formattedDate()} • ${organisation.city}'.toUpperCase(),
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 11),
+                    .copyWith(fontSize: 12.5),
               ),
             ],
           ),
@@ -109,7 +109,7 @@ class DashboardHeader extends StatelessWidget {
               Text(
                 'ACTIVE CAPABILITIES:',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               for (final cap in organisation.capabilities)
                 GlStatusBadge(

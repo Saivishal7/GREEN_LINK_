@@ -20,4 +20,6 @@ abstract final class AppRoutes {
   static const String businessModel = '/business-model';
   static const String profile = '/profile';
   static const String notifications = '/notifications';
+  static const String rewards = '/rewards';
+  static const String repairs = '/repairs';
 }

@@ -259,7 +259,7 @@ class _LotCard extends StatelessWidget {
               Text(
                 'LOT READY',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
             ],
           ),

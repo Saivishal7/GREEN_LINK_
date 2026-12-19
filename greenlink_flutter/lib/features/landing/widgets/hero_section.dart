@@ -119,7 +119,7 @@ class _HeroCopy extends StatelessWidget {
           runSpacing: AppTokens.spaceMd,
           children: [
             GlButton(
-              label: 'Explore GreenLink Demo',
+              label: 'Enter Workspace',
               icon: Icons.play_arrow_rounded,
               onPressed: onExploreDemo,
             ),

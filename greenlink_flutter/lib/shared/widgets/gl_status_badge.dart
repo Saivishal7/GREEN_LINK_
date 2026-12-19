@@ -58,7 +58,7 @@ class GlStatusBadge extends StatelessWidget {
             child: Text(
               label.toUpperCase(),
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.eyebrow(color: fg).copyWith(fontSize: 11),
+              style: AppTypography.eyebrow(color: fg).copyWith(fontSize: 12),
             ),
           ),
         ],

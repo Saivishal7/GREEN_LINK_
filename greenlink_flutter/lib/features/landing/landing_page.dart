@@ -71,7 +71,7 @@ class _LandingPageState extends State<LandingPage> {
         onTap: () => _scrollToSection(_marketplaceKey),
       ),
       GlNavItem(
-        label: 'Live Demo',
+        label: 'Open Workspace',
         onTap: _enterDemoMode,
       ),
     ];

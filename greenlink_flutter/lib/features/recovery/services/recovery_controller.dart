@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../../demo/models/demo_persona.dart';
 import '../../marketplace/models/marketplace_models.dart';
 import '../../marketplace/services/marketplace_controller.dart';
+import '../../rewards/models/rewards_models.dart';
+import '../../rewards/services/green_points_controller.dart';
 import '../data/recovery_demo_data.dart';
 import '../models/recovery_models.dart';
 
@@ -171,6 +173,14 @@ class RecoveryController extends ChangeNotifier {
       outputs: [...batch.outputs, output],
       processLossQuantity: batch.processLossQuantity + additionalLoss,
       stage: RecoveryBatchStage.completed,
+    );
+    final scope = batch.sourceOrganisation.toLowerCase().contains('household')
+        ? GreenWalletScope.household
+        : GreenWalletScope.organisation;
+    greenPointsController.awardMaterialRecovered(
+      scope: scope,
+      batchId: batch.id,
+      outputName: output.materialName,
     );
     notifyListeners();
   }

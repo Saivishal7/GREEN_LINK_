@@ -360,7 +360,7 @@ class _MapLegendFooter extends StatelessWidget {
           Text(
             'Click any marker to inspect details, or click the map to pick coordinates. ${MapConfig.attributionText}',
             style: AppTypography.body(color: AppColors.charcoalSoft)
-                .copyWith(fontSize: 11),
+                .copyWith(fontSize: 12.5),
           ),
         ],
       ),

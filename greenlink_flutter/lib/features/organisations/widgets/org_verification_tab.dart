@@ -89,7 +89,7 @@ class OrgVerificationTab extends StatelessWidget {
           Text(
             'VERIFICATION PROGRESS (${(progress * 100).round()}%)',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 8),
           ClipRRect(
@@ -122,7 +122,7 @@ class OrgVerificationTab extends StatelessWidget {
           Text(
             'DOCUMENT SUBMISSION STATUS',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: AppTokens.spaceSm),
           for (int i = 0; i < docs.length; i++) ...[
@@ -163,7 +163,7 @@ class OrgVerificationTab extends StatelessWidget {
           Text(
             'PREVIEW VERIFICATION STATES (DEMO)',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 8),
           Wrap(

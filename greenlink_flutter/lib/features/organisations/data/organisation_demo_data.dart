@@ -29,6 +29,7 @@ abstract final class OrganisationDemoData {
       DemoStakeholderPerspective.manufacturerBuyer =>
         VerificationStatus.actionRequired,
       DemoStakeholderPerspective.platformAdmin => VerificationStatus.verified,
+      DemoStakeholderPerspective.household => VerificationStatus.verified,
     };
 
     return OrganisationProfileModel(

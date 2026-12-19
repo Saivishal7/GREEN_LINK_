@@ -3,6 +3,11 @@
 /// These are viewing perspectives, not mutually exclusive organisation types:
 /// an organisation in GreenLink may hold multiple capabilities simultaneously.
 enum DemoStakeholderPerspective {
+  household(
+    label: 'Household User',
+    shortLabel: 'Household',
+    badgeText: 'HOUSEHOLD RECYCLING',
+  ),
   materialProvider(
     label: 'Material Provider',
     shortLabel: 'Provider',

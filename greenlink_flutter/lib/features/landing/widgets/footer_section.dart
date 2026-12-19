@@ -123,7 +123,7 @@ class FooterSection extends StatelessWidget {
                   'BUILT FOR MATERIAL TRACEABILITY',
                   style: AppTypography.eyebrow(
                     color: AppColors.mustard,
-                  ).copyWith(fontSize: 11),
+                  ).copyWith(fontSize: 12.5),
                 ),
               ],
             ),

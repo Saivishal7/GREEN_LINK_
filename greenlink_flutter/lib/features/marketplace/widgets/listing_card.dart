@@ -82,7 +82,7 @@ class ListingCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.eyebrow(
                           color: AppColors.charcoalMuted,
-                        ).copyWith(fontSize: 10),
+                        ).copyWith(fontSize: 12),
                       ),
                       Text(
                         listing.id,
@@ -162,7 +162,7 @@ class ListingCard extends StatelessWidget {
                               'AVAILABLE',
                               style: AppTypography.eyebrow(
                                 color: AppColors.charcoalMuted,
-                              ).copyWith(fontSize: 9),
+                              ).copyWith(fontSize: 12),
                             ),
                             Text(
                               '${listing.quantity.toStringAsFixed(0)} ${listing.unit}',
@@ -181,7 +181,7 @@ class ListingCard extends StatelessWidget {
                               'INDICATIVE',
                               style: AppTypography.eyebrow(
                                 color: AppColors.charcoalMuted,
-                              ).copyWith(fontSize: 9),
+                              ).copyWith(fontSize: 12),
                             ),
                             Text(
                               '₹${listing.indicativePricePerUnitInr}/${listing.unit}',

@@ -4,6 +4,17 @@ import '../models/demo_persona.dart';
 abstract final class DemoPersonasData {
   static const Map<DemoStakeholderPerspective, DemoOrganisationContext>
       organisationsByPerspective = {
+    DemoStakeholderPerspective.household: DemoOrganisationContext(
+      id: 'org-demo-household',
+      name: 'Indiranagar Household',
+      city: 'Bengaluru, KA',
+      roleSummary: 'Residential Material Contributor',
+      capabilities: ['Material Provider'],
+      materials: ['Paper', 'Plastic', 'Metal', 'Glass', 'E-Waste'],
+      isVerified: true,
+      activeFocusSummary:
+          '2 weekly household contributions logged; 1 pickup scheduled.',
+    ),
     DemoStakeholderPerspective.materialProvider: DemoOrganisationContext(
       id: 'org-demo-provider',
       name: 'Apex Tech Campus Bengaluru',

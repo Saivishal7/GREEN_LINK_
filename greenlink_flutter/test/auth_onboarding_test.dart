@@ -44,7 +44,7 @@ void main() {
         expect(find.byKey(const Key('login_password_field')), findsOneWidget);
         expect(find.text('Remember me'), findsOneWidget);
         expect(find.text('Forgot password?'), findsOneWidget);
-        expect(find.text('Continue Exploring Demo'), findsOneWidget);
+        expect(find.text('Continue to Workspace'), findsOneWidget);
         expect(tester.takeException(), isNull);
       }
     });
@@ -59,7 +59,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(demoSessionController.isDemoActive, isTrue);
-      expect(find.text('DEMO MODE'), findsOneWidget);
+      expect(find.text('WORKSPACE'), findsWidgets);
       expect(find.text('Listed Materials & Pickup Requests'), findsOneWidget);
     });
 

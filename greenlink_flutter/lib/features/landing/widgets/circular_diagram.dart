@@ -271,7 +271,7 @@ class _NodePill extends StatelessWidget {
       child: Center(
         child: Text(
           label,
-          style: AppTypography.eyebrow(color: textColor).copyWith(fontSize: 11),
+          style: AppTypography.eyebrow(color: textColor).copyWith(fontSize: 12.5),
         ),
       ),
     );

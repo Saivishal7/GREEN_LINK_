@@ -388,7 +388,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Received ${item.timestampLabel} • Demo Mode Alert',
+            'Received ${item.timestampLabel} • Workspace Alert',
             style: AppTypography.body(color: AppColors.charcoalMuted)
                 .copyWith(fontSize: 12),
           ),

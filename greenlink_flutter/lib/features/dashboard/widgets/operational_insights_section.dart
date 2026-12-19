@@ -124,7 +124,7 @@ class _FlowChartCard extends StatelessWidget {
                   Text(
                     'MATERIAL FLOW & RECOVERY (TONNES)',
                     style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                        .copyWith(fontSize: 10),
+                        .copyWith(fontSize: 12),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -173,7 +173,7 @@ class _FlowChartCard extends StatelessWidget {
                             '${point.primaryValue}T',
                             style: AppTypography.body(
                               color: AppColors.charcoalMuted,
-                            ).copyWith(fontSize: 10),
+                            ).copyWith(fontSize: 12),
                           ),
                           const SizedBox(height: 6),
                           Expanded(
@@ -229,7 +229,7 @@ class _FlowChartCard extends StatelessWidget {
                           const SizedBox(height: 8),
                           Text(
                             point.label,
-                            style: AppTypography.label(fontSize: 11),
+                            style: AppTypography.label(fontSize: 12.5),
                           ),
                         ],
                       ),
@@ -310,7 +310,7 @@ class _ActivityFeedCard extends StatelessWidget {
           Text(
             'RECENT OPERATIONS',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 2),
           Text(
@@ -330,7 +330,7 @@ class _ActivityFeedCard extends StatelessWidget {
                   selectedColor: AppColors.charcoal,
                   backgroundColor: AppColors.ivory,
                   labelStyle: AppTypography.label(
-                    fontSize: 11,
+                    fontSize: 12.5,
                     color: filter == selectedFilter
                         ? AppColors.white
                         : AppColors.charcoal,
@@ -345,7 +345,7 @@ class _ActivityFeedCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppTokens.spaceLg),
               child: Text(
-                'No simulated activities match this filter.',
+                'No activities match this filter.',
                 style: AppTypography.body(color: AppColors.charcoalMuted),
               ),
             )
@@ -383,7 +383,7 @@ class _ActivityTile extends StatelessWidget {
               Text(
                 item.timestamp,
                 style: AppTypography.body(color: AppColors.charcoalSoft)
-                    .copyWith(fontSize: 11),
+                    .copyWith(fontSize: 12.5),
               ),
             ],
           ),

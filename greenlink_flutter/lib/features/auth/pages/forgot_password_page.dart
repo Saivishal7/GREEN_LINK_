@@ -47,21 +47,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Forgot Password',
-                      style: AppTypography.subheading(fontSize: 24),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const GlStatusBadge(
-                    label: 'Mock Preview',
-                    tone: GlBadgeTone.ivory,
-                  ),
-                ],
+              Text(
+                'Forgot Password',
+                style: AppTypography.subheading(fontSize: 24),
               ),
               const SizedBox(height: AppTokens.spaceLg),
               GlTextField(
@@ -88,7 +76,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Reset instructions prepared (mock preview) for ${_emailController.text.trim()}.',
+                        'Reset instructions prepared for ${_emailController.text.trim()}.',
                         style: AppTypography.label(
                           fontSize: 13,
                           color: AppColors.success,

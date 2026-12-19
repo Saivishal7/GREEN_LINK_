@@ -66,7 +66,7 @@ class ProfileOrganisationContext extends StatelessWidget {
           Text(
             'MEMBER PERMISSION LEVEL',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 6),
           GlStatusBadge(
@@ -77,7 +77,7 @@ class ProfileOrganisationContext extends StatelessWidget {
           Text(
             'ORGANISATION CAPABILITIES',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 6),
           Wrap(
@@ -107,7 +107,7 @@ class ProfileOrganisationContext extends StatelessWidget {
                 demoSessionController.switchPerspective(p);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Switched Demo Mode context to ${p.label}.'),
+                    content: Text('Switched organisation context to ${p.label}.'),
                   ),
                 );
               }

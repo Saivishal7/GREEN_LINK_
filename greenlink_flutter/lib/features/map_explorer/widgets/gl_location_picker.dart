@@ -470,7 +470,7 @@ class _ReadoutChip extends StatelessWidget {
         Text(
           label.toUpperCase(),
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 10),
+              .copyWith(fontSize: 12),
         ),
         Text(
           value,
@@ -578,7 +578,15 @@ class _GlLocationPickerDialogState extends State<GlLocationPickerDialog> {
   @override
   void initState() {
     super.initState();
-    _current = widget.initialLocation;
+    _current = widget.initialLocation ??
+        const SelectedLocationResult(
+          address: 'Selected Map Point',
+          city: '',
+          state: '',
+          pinCode: null,
+          latitude: 12.9716,
+          longitude: 77.5946,
+        );
   }
 
   @override
@@ -604,21 +612,25 @@ class _GlLocationPickerDialogState extends State<GlLocationPickerDialog> {
                 onLocationChanged: (loc) => _current = loc,
               ),
               const SizedBox(height: AppTokens.spaceLg),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  GlButton(
-                    label: 'Cancel',
-                    variant: GlButtonVariant.outline,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  const SizedBox(width: 10),
-                  GlButton(
-                    key: const Key('gl_location_confirm_btn'),
-                    label: 'Use This Location',
-                    onPressed: () => Navigator.of(context).pop(_current),
-                  ),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    GlButton(
+                      label: 'Cancel',
+                      variant: GlButtonVariant.outline,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                    GlButton(
+                      key: const Key('gl_location_confirm_btn'),
+                      label: 'Use This Location',
+                      onPressed: () => Navigator.of(context).pop(_current),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

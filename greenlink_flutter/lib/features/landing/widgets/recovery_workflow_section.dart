@@ -211,7 +211,7 @@ class _WorkflowCard extends StatelessWidget {
                   ),
                   child: Text(
                     step.outputTag.toUpperCase(),
-                    style: AppTypography.eyebrow().copyWith(fontSize: 10),
+                    style: AppTypography.eyebrow().copyWith(fontSize: 12),
                   ),
                 ),
               ],

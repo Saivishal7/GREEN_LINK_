@@ -57,6 +57,11 @@ const List<_ShellNavItem> _shellNavItems = [
     icon: Icons.map_outlined,
   ),
   _ShellNavItem(
+    label: 'Green Rewards',
+    route: AppRoutes.rewards,
+    icon: Icons.workspace_premium_outlined,
+  ),
+  _ShellNavItem(
     label: 'Profile',
     route: AppRoutes.profile,
     icon: Icons.person_outline_rounded,
@@ -104,10 +109,18 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
+    final isMobile = Responsive.isMobile(context);
     final pageTitle = _pageTitleForLocation(currentLocation);
 
     return Scaffold(
       backgroundColor: AppColors.ivory,
+      resizeToAvoidBottomInset: true,
+      bottomNavigationBar: isMobile
+          ? _MobileBottomNav(
+              currentLocation: currentLocation,
+              onNavigate: (route) => context.go(route),
+            )
+          : null,
       drawer: isDesktop
           ? null
           : Drawer(
@@ -161,19 +174,23 @@ class AppShell extends StatelessWidget {
               ),
             ),
           Expanded(
-            child: Column(
-              children: [
-                DemoBanner(
-                  controller: demoSessionController,
-                  onExitDemo: () => _handleExitDemo(context),
-                ),
-                _WorkspaceTopBar(
-                  title: pageTitle,
-                  showMenuButton: !isDesktop,
-                  onNotificationsTap: () => _showNotificationsSheet(context),
-                ),
-                Expanded(child: child),
-              ],
+            child: SafeArea(
+              top: isMobile,
+              bottom: false,
+              child: Column(
+                children: [
+                  DemoBanner(
+                    controller: demoSessionController,
+                    onExitDemo: () => _handleExitDemo(context),
+                  ),
+                  _WorkspaceTopBar(
+                    title: pageTitle,
+                    showMenuButton: !isDesktop,
+                    onNotificationsTap: () => _showNotificationsSheet(context),
+                  ),
+                  Expanded(child: child),
+                ],
+              ),
             ),
           ),
         ],
@@ -220,10 +237,10 @@ class _SidebarContent extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'DEMO PERSPECTIVE',
+                      'STAKEHOLDER VIEW',
                       style: AppTypography.eyebrow(
                         color: AppColors.charcoalMuted,
-                      ).copyWith(fontSize: 10),
+                      ).copyWith(fontSize: 12),
                     ),
                     const SizedBox(height: 6),
                     DropdownButtonFormField<DemoStakeholderPerspective>(
@@ -271,7 +288,7 @@ class _SidebarContent extends StatelessWidget {
                       'WORKSPACE',
                       style: AppTypography.eyebrow(
                         color: AppColors.charcoalMuted,
-                      ).copyWith(fontSize: 10),
+                      ).copyWith(fontSize: 12),
                     ),
                   ),
                   for (final item in _shellNavItems) ...[
@@ -307,7 +324,7 @@ class _SidebarContent extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.body(color: AppColors.charcoalMuted)
-                        .copyWith(fontSize: 11),
+                        .copyWith(fontSize: 12.5),
                   ),
                   if (demoSessionController.isDemoActive) ...[
                     const SizedBox(height: 12),
@@ -557,7 +574,7 @@ class _WorkspaceTopBar extends StatelessWidget {
                           '$unread',
                           key: const Key('appshell_unread_badge'),
                           style: AppTypography.eyebrow(color: AppColors.white)
-                              .copyWith(fontSize: 10),
+                              .copyWith(fontSize: 12),
                         ),
                       ),
                     ),
@@ -570,4 +587,136 @@ class _WorkspaceTopBar extends StatelessWidget {
     );
   }
 }
+
+class _MobileBottomNav extends StatelessWidget {
+  final String currentLocation;
+  final ValueChanged<String> onNavigate;
+
+  const _MobileBottomNav({
+    required this.currentLocation,
+    required this.onNavigate,
+  });
+
+  static const List<({String label, String route, IconData icon})> _tabs = [
+    (
+      label: 'Home',
+      route: AppRoutes.dashboard,
+      icon: Icons.home_outlined,
+    ),
+    (
+      label: 'Collections',
+      route: AppRoutes.collections,
+      icon: Icons.local_shipping_outlined,
+    ),
+    (
+      label: 'Marketplace',
+      route: AppRoutes.marketplace,
+      icon: Icons.storefront_outlined,
+    ),
+    (
+      label: 'Map',
+      route: AppRoutes.mapExplorer,
+      icon: Icons.map_outlined,
+    ),
+    (
+      label: 'Profile',
+      route: AppRoutes.profile,
+      icon: Icons.person_outline_rounded,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('mobile_bottom_nav'),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        border: Border(
+          top: BorderSide(
+            color: AppColors.charcoal,
+            width: AppTokens.borderStandard,
+          ),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          child: Row(
+            children: [
+              for (final tab in _tabs)
+                Expanded(
+                  child: _MobileNavTab(
+                    label: tab.label,
+                    icon: tab.icon,
+                    active: currentLocation == tab.route ||
+                        currentLocation.startsWith('${tab.route}/'),
+                    onTap: () => onNavigate(tab.route),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MobileNavTab extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool active;
+  final VoidCallback onTap;
+
+  const _MobileNavTab({
+    required this.label,
+    required this.icon,
+    required this.active,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      key: Key('mobile_nav_${label.toLowerCase()}'),
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+        decoration: BoxDecoration(
+          color: active ? AppColors.mustard : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+          border: active
+              ? Border.all(
+                  color: AppColors.charcoal,
+                  width: AppTokens.borderThin,
+                )
+              : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 20,
+              color: AppColors.charcoal,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.label(
+                fontSize: 12,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                color: AppColors.charcoal,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 

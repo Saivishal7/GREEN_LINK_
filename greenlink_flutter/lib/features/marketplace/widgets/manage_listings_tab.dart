@@ -131,7 +131,7 @@ class _ManagedListingRow extends StatelessWidget {
                   Text(
                     listing.id,
                     style: AppTypography.eyebrow(color: AppColors.vermilion)
-                        .copyWith(fontSize: 10),
+                        .copyWith(fontSize: 12),
                   ),
                   GlStatusBadge(
                     label: listing.status.label,

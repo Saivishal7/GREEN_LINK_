@@ -185,7 +185,7 @@ class _StakeholderCard extends StatelessWidget {
                   child: Text(
                     data.roleType.toUpperCase(),
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.eyebrow().copyWith(fontSize: 10),
+                    style: AppTypography.eyebrow().copyWith(fontSize: 12),
                   ),
                 ),
               ),

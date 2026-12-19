@@ -16,6 +16,7 @@ class ReportMaterialResult {
   final String address;
   final String contact;
   final DateTime preferredDate;
+  final GlPickedImage? photo;
 
   const ReportMaterialResult({
     required this.title,
@@ -26,6 +27,7 @@ class ReportMaterialResult {
     required this.address,
     required this.contact,
     required this.preferredDate,
+    this.photo,
   });
 }
 
@@ -53,6 +55,7 @@ class _ReportMaterialDialogState extends State<ReportMaterialDialog> {
   final _addressCtrl = TextEditingController();
   final _contactCtrl = TextEditingController(text: '+91 80 4120 9800');
   String _category = 'E-Waste';
+  GlPickedImage? _photo;
   SelectedLocationResult? _pickedLocation;
 
   static const _categories = [
@@ -86,6 +89,7 @@ class _ReportMaterialDialogState extends State<ReportMaterialDialog> {
         address: _addressCtrl.text.trim(),
         contact: _contactCtrl.text.trim(),
         preferredDate: DateTime.now().add(const Duration(days: 2)),
+        photo: _photo,
       ),
     );
   }
@@ -119,7 +123,7 @@ class _ReportMaterialDialogState extends State<ReportMaterialDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'CATEGORY',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String>(
@@ -137,10 +141,16 @@ class _ReportMaterialDialogState extends State<ReportMaterialDialog> {
                 GlTextField(
                   key: const Key('col_report_desc'),
                   controller: _descCtrl,
-                  label: 'Description',
+                  label: 'Description (Optional)',
+                  hintText: 'Optional notes about packaging or condition',
                   maxLines: 2,
-                  validator: (v) =>
-                      AuthValidators.requiredField(v, 'Description'),
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+                GlImagePickerField(
+                  label: 'Material Lot Photo',
+                  helperText: 'Optional: attach photo of the material lot.',
+                  value: _photo,
+                  onChanged: (img) => setState(() => _photo = img),
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 Row(

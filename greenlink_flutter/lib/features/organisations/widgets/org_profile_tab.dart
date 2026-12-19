@@ -100,7 +100,7 @@ class _OrgProfileTabState extends State<OrgProfileTab> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'Demo Mode: Organisation profile updated locally (not persisted to backend).',
+          'Organisation profile updated.',
         ),
       ),
     );
@@ -128,7 +128,7 @@ class _OrgProfileTabState extends State<OrgProfileTab> {
                   style: AppTypography.subheading(fontSize: 22),
                 ),
                 const GlStatusBadge(
-                  label: 'Simulated Save',
+                  label: 'Save Changes',
                   tone: GlBadgeTone.mustard,
                 ),
               ],

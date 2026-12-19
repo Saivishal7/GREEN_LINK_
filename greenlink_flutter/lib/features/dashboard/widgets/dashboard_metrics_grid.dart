@@ -85,7 +85,7 @@ class _MetricCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
                   style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                      .copyWith(fontSize: 10),
+                      .copyWith(fontSize: 12),
                 ),
               ),
             ],

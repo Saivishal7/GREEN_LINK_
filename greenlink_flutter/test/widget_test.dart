@@ -39,7 +39,7 @@ void main() {
     await pumpAtSize(tester, const Size(1440, 900));
 
     expect(find.text('Nothing Goes\nTo Waste.'), findsOneWidget);
-    expect(find.text('Explore GreenLink Demo'), findsOneWidget);
+    expect(find.text('Enter Workspace'), findsOneWidget);
     expect(find.text('Start Your Journey'), findsWidgets);
     expect(find.text('Explore The Ecosystem'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -76,11 +76,12 @@ void main() {
     await pumpAtSize(tester, const Size(1440, 900));
 
     // Enter Demo Mode from Landing Page
-    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.tap(find.text('Enter Workspace'));
     await tester.pumpAndSettle();
 
     expect(demoSessionController.isDemoActive, isTrue);
-    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.text('WORKSPACE'), findsWidgets);
+    expect(find.byKey(const Key('mobile_bottom_nav')), findsNothing);
     expect(find.text('Apex Tech Campus Bengaluru'), findsWidgets);
     expect(find.text('Listed Materials & Pickup Requests'), findsOneWidget);
     expect(find.text('Business Model'), findsNothing);
@@ -115,7 +116,7 @@ void main() {
     );
 
     // Exit Demo Mode returns to Landing Page
-    await tester.tap(find.text('Exit Demo').first);
+    await tester.tap(find.text('Leave Workspace').first);
     await tester.pumpAndSettle();
 
     expect(demoSessionController.isDemoActive, isFalse);
@@ -127,10 +128,10 @@ void main() {
       (tester) async {
     await pumpAtSize(tester, const Size(800, 1024));
 
-    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.tap(find.text('Enter Workspace'));
     await tester.pumpAndSettle();
 
-    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.text('WORKSPACE'), findsWidgets);
     expect(find.byTooltip('Open workspace menu'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Open workspace menu'));
@@ -149,15 +150,31 @@ void main() {
       (tester) async {
     await pumpAtSize(tester, const Size(390, 844));
 
-    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.tap(find.text('Enter Workspace'));
     await tester.pumpAndSettle();
 
-    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.text('WORKSPACE'), findsWidgets);
     expect(find.byTooltip('Open workspace menu'), findsOneWidget);
+    expect(find.byKey(const Key('appshell_notifications_btn')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_bottom_nav')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_nav_home')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_nav_collections')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_nav_marketplace')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_nav_map')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_nav_profile')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('mobile_nav_marketplace')));
+    await tester.pumpAndSettle();
+    expect(find.text('Recovered Material Marketplace'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('mobile_nav_profile')));
+    await tester.pumpAndSettle();
+    expect(find.text('User Profile & Preferences'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Open workspace menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Collections'));
+    expect(find.text('STAKEHOLDER VIEW'), findsOneWidget);
+    await tester.tap(find.text('Collections').last);
     await tester.pumpAndSettle();
 
     expect(

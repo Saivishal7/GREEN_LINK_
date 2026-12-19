@@ -150,7 +150,7 @@ class _RevenueEcosystemPanel extends StatelessWidget {
               Text(
                 'ILLUSTRATIVE',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
             ],
           ),
@@ -194,7 +194,7 @@ class _RevenueEcosystemPanel extends StatelessWidget {
                 Text(
                   'HYBRID MONETIZATION ENGINE',
                   style: AppTypography.eyebrow(color: AppColors.rose)
-                      .copyWith(fontSize: 10),
+                      .copyWith(fontSize: 12),
                 ),
                 const SizedBox(height: 6),
                 Text(

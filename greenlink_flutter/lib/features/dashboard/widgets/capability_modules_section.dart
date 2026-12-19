@@ -35,7 +35,7 @@ class CapabilityModulesSection extends StatelessWidget {
         Text(
           'CAPABILITY MODULES (${modules.length})',
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 11),
+              .copyWith(fontSize: 12.5),
         ),
         const SizedBox(height: AppTokens.spaceSm),
         LayoutBuilder(
@@ -120,7 +120,7 @@ class _CapabilityModuleCard extends StatelessWidget {
                   ),
                   child: Text(
                     module.eyebrow.toUpperCase(),
-                    style: AppTypography.eyebrow().copyWith(fontSize: 10),
+                    style: AppTypography.eyebrow().copyWith(fontSize: 12),
                   ),
                 ),
               ],
@@ -184,7 +184,7 @@ class _RecordRow extends StatelessWidget {
               Text(
                 record.code,
                 style: AppTypography.eyebrow(color: AppColors.vermilion)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               GlStatusBadge(
                 label: record.statusLabel,

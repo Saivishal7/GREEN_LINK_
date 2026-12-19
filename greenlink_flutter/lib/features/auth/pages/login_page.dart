@@ -49,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
     setState(() {
       _isSubmitting = false;
       _statusMessage =
-          'Mock UI preview: Serverpod Email IDP login will connect here in backend integration. Use "Continue Exploring Demo" to enter the workspace.';
+          'Sign-in endpoint is not yet connected. Use "Continue to Workspace" to open the platform.';
     });
   }
 
@@ -72,21 +72,9 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Sign In',
-                      style: AppTypography.subheading(fontSize: 24),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const GlStatusBadge(
-                    label: 'Mock Preview',
-                    tone: GlBadgeTone.ivory,
-                  ),
-                ],
+              Text(
+                'Sign In',
+                style: AppTypography.subheading(fontSize: 24),
               ),
               const SizedBox(height: AppTokens.spaceLg),
               GlTextField(
@@ -178,7 +166,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: AppTokens.spaceMd),
               GlButton(
                 key: const Key('login_continue_demo_button'),
-                label: 'Continue Exploring Demo',
+                label: 'Continue to Workspace',
                 variant: GlButtonVariant.outline,
                 fullWidth: true,
                 icon: Icons.play_arrow_rounded,

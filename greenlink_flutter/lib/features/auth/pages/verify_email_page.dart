@@ -36,7 +36,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Mock preview: Verification code resent to ${widget.email}.',
+          'Verification code request queued for ${widget.email}.',
         ),
       ),
     );
@@ -64,22 +64,10 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
-              children: const [
-                GlStatusBadge(
-                  label: 'Verification Pending',
-                  tone: GlBadgeTone.mustard,
-                  icon: Icons.mark_email_unread_outlined,
-                ),
-                GlStatusBadge(
-                  label: 'Demo Behaviour',
-                  tone: GlBadgeTone.ivory,
-                ),
-              ],
+            const GlStatusBadge(
+              label: 'Verification Pending',
+              tone: GlBadgeTone.mustard,
+              icon: Icons.mark_email_unread_outlined,
             ),
             const SizedBox(height: AppTokens.spaceLg),
             Text(
@@ -113,7 +101,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
             ),
             const SizedBox(height: AppTokens.spaceMd),
             Text(
-              'In this frontend-only preview, no email is dispatched. Select Continue to proceed to Organisation Onboarding.',
+              'Confirm your email address or select Continue to proceed to Organisation Onboarding.',
               style: AppTypography.body(color: AppColors.charcoalMuted)
                   .copyWith(fontSize: 13),
             ),

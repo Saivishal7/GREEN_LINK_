@@ -45,7 +45,7 @@ class OrgCapabilitiesTab extends StatelessWidget {
                     style: AppTypography.subheading(fontSize: 22),
                   ),
                   const GlStatusBadge(
-                    label: 'Simulated • Not Persisted',
+                    label: 'Multi-Capability',
                     tone: GlBadgeTone.mustard,
                   ),
                 ],

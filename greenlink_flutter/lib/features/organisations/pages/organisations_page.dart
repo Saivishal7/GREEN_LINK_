@@ -121,7 +121,7 @@ class _OrganisationsPageState extends State<OrganisationsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Demo Mode: Invitation queued for $email (not persisted to backend).',
+          'Invitation queued for $email.',
         ),
       ),
     );
@@ -149,7 +149,7 @@ class _OrganisationsPageState extends State<OrganisationsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Demo Mode: Facility "${facility.name}" added locally.',
+          'Facility "${facility.name}" added.',
         ),
       ),
     );
@@ -184,7 +184,7 @@ class _OrganisationsPageState extends State<OrganisationsPage> {
               badgeTone: GlBadgeTone.rose,
               title: 'Organisation Identity, Capabilities & Facilities',
               subtitle:
-                  'Manage multi-capability operations, team permissions, and regional locations. Changes in Demo Mode are simulated locally.',
+                  'Manage multi-capability operations, team permissions, and regional locations.',
             ),
             const SizedBox(height: AppTokens.spaceLg),
             // Responsive horizontal section navigation

@@ -137,7 +137,7 @@ class MapDetailPanel extends StatelessWidget {
           Text(
             'CAPABILITIES & SERVICES',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 6),
           Wrap(

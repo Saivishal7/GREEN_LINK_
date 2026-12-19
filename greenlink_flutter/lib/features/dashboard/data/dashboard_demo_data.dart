@@ -241,7 +241,7 @@ abstract final class DashboardDemoData {
           subtitle: 'Chain-of-custody snapshot',
           icon: Icons.download_outlined,
           demoFeedbackMessage:
-              'Demo Mode: Chain-of-custody audit snapshot prepared (simulated).',
+              'Chain-of-custody audit snapshot prepared.',
         ),
       ];
     }
@@ -254,8 +254,7 @@ abstract final class DashboardDemoData {
         label: 'List Material',
         subtitle: 'Log e-waste, tyres, glass or wood',
         icon: Icons.add_box_outlined,
-        demoFeedbackMessage:
-            'Demo Mode: Material listing form will connect to Collection Management in Step 7.',
+        targetRoute: AppRoutes.collections,
       ));
       actions.add(const DashboardQuickAction(
         id: 'qa-req-col',
@@ -326,8 +325,7 @@ abstract final class DashboardDemoData {
         label: 'View Purchase Enquiries',
         subtitle: '2 active buyer RFQs',
         icon: Icons.handshake_outlined,
-        demoFeedbackMessage:
-            'Demo Mode: Purchase enquiry details will open in Marketplace (Step 6).',
+        targetRoute: AppRoutes.marketplace,
       ));
     }
 
@@ -639,6 +637,7 @@ abstract final class DashboardDemoData {
       DemoStakeholderPerspective.manufacturerBuyer => 1.3,
       DemoStakeholderPerspective.repairRefurbishmentPartner => 1.1,
       DemoStakeholderPerspective.materialProvider => 1.0,
+      DemoStakeholderPerspective.household => 0.4,
     };
 
     List<OperationalFlowPoint> scaleList(List<OperationalFlowPoint> base) {

@@ -139,7 +139,7 @@ class NotificationPreviewDialog extends StatelessWidget {
                                 item.timestampLabel,
                                 style: AppTypography.body(
                                   color: AppColors.charcoalSoft,
-                                ).copyWith(fontSize: 11),
+                                ).copyWith(fontSize: 12.5),
                               ),
                             ],
                           ),

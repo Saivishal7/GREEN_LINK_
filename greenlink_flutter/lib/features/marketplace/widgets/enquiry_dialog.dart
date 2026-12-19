@@ -103,8 +103,8 @@ class _EnquiryDialogState extends State<EnquiryDialog> {
               children: [
                 GlStatusBadge(
                   label: widget.isPurchaseRequest
-                      ? 'Purchase Request (Simulated)'
-                      : 'Buyer Enquiry (Simulated)',
+                      ? 'Purchase Request'
+                      : 'Buyer Enquiry',
                   tone: GlBadgeTone.mustard,
                 ),
                 const SizedBox(height: AppTokens.spaceSm),

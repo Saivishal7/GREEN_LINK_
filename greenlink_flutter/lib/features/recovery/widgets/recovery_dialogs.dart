@@ -111,7 +111,7 @@ class _InspectAndRouteDialogState extends State<InspectAndRouteDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'RECOVERY PATH',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<RecoveryPath>(

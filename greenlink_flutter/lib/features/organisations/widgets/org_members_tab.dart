@@ -42,7 +42,7 @@ class OrgMembersTab extends StatelessWidget {
       context,
       title: 'Remove Member?',
       message:
-          'Remove ${member.name} (${member.email}) from this organisation in Demo Mode?',
+          'Remove ${member.name} (${member.email}) from this organisation?',
       confirmLabel: 'Remove',
       cancelLabel: 'Cancel',
     );
@@ -267,7 +267,7 @@ class _InviteMemberDialogState extends State<_InviteMemberDialog> {
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
                   'PERMISSION LEVEL',
-                  style: AppTypography.eyebrow().copyWith(fontSize: 11),
+                  style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<OrganisationPermission>(

@@ -93,15 +93,14 @@ void main() {
       );
       await pumpRoute(tester, AppRoutes.collections, const Size(1440, 900));
 
-      // COL-4083 starts as collectionAssigned
-      final acceptBtn = find.byKey(const Key('col_accept_COL-4083'));
-      await tester.ensureVisible(acceptBtn);
-      await tester.tap(acceptBtn);
+      // COL-4083 starts as collectionAssigned for the collection org:
+      // assign internal collector + schedule, then confirm collected & receive
+      final assignStaffBtn = find.byKey(const Key('col_assign_staff_COL-4083'));
+      await tester.ensureVisible(assignStaffBtn);
+      await tester.tap(assignStaffBtn);
       await tester.pumpAndSettle();
 
-      final scheduleBtn = find.byKey(const Key('col_schedule_COL-4083'));
-      await tester.ensureVisible(scheduleBtn);
-      await tester.tap(scheduleBtn);
+      await tester.tap(find.byKey(const Key('col_assign_schedule_confirm')));
       await tester.pumpAndSettle();
 
       final collectBtn = find.byKey(const Key('col_collect_COL-4083'));
@@ -111,12 +110,12 @@ void main() {
 
       await tester.enterText(
         find.descendant(
-          of: find.byKey(const Key('col_actual_qty_field')),
+          of: find.byKey(const Key('col_verified_qty_field')),
           matching: find.byType(TextFormField),
         ),
         '830',
       );
-      await tester.tap(find.byKey(const Key('col_mark_collected_confirm')));
+      await tester.tap(find.byKey(const Key('col_confirm_collected_btn')));
       await tester.pumpAndSettle();
 
       final receiveBtn = find.byKey(const Key('col_receive_COL-4083'));

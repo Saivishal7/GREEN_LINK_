@@ -370,7 +370,7 @@ class _OrganisationOnboardingPageState
               Text(
                 'SELECTED CAPABILITIES (${_selectedCapabilities.length})',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -407,7 +407,7 @@ class _OrganisationOnboardingPageState
         ),
         const SizedBox(height: AppTokens.spaceSm),
         Text(
-          'Mock preview complete with ${_selectedCapabilities.length} selected capabilities. Backend organisation creation will connect when Serverpod integration is enabled.',
+          'Onboarding profile prepared with ${_selectedCapabilities.length} selected capabilities.',
           style: AppTypography.body(color: AppColors.charcoalMuted),
         ),
         const SizedBox(height: AppTokens.spaceLg),
@@ -416,7 +416,7 @@ class _OrganisationOnboardingPageState
           runSpacing: AppTokens.spaceMd,
           children: [
             GlButton(
-              label: 'Explore GreenLink Demo',
+              label: 'Enter Workspace',
               icon: Icons.play_arrow_rounded,
               onPressed: _enterDemoWorkspace,
             ),
@@ -462,7 +462,7 @@ class _StepProgressHeader extends StatelessWidget {
               labels[i].toUpperCase(),
               style: AppTypography.eyebrow(
                 color: i == currentStep ? AppColors.white : AppColors.charcoal,
-              ).copyWith(fontSize: 11),
+              ).copyWith(fontSize: 12.5),
             ),
           ),
       ],
@@ -564,7 +564,7 @@ class _ReviewRow extends StatelessWidget {
           Text(
             label,
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 2),
           Text(

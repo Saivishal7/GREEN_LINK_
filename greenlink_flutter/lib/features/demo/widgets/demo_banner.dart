@@ -35,11 +35,11 @@ class DemoBanner extends StatelessWidget {
             vertical: 8,
           ),
           decoration: const BoxDecoration(
-            color: AppColors.mustard,
+            color: AppColors.ivorySubtle,
             border: Border(
               bottom: BorderSide(
                 color: AppColors.charcoal,
-                width: AppTokens.borderStandard,
+                width: AppTokens.borderThin,
               ),
             ),
           ),
@@ -62,20 +62,23 @@ class DemoBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppTokens.radiusSm),
                     ),
                     child: Text(
-                      'DEMO MODE',
-                      style: AppTypography.eyebrow(color: AppColors.mustard)
-                          .copyWith(fontSize: 10),
+                      'WORKSPACE',
+                      style: AppTypography.eyebrow(color: AppColors.ivory)
+                          .copyWith(fontSize: 12),
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Flexible(
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isMobile ? 200 : 280,
+                    ),
                     child: Text(
                       isMobile
-                          ? 'Simulated workspace data'
-                          : 'Exploring with simulated data — no login required',
+                          ? controller.activeOrganisation.city
+                          : '${controller.activeOrganisation.name} • ${controller.activeOrganisation.city}',
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.label(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.charcoal,
                       ),
@@ -83,18 +86,19 @@ class DemoBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 6,
                 children: [
                   if (!isMobile) ...[
                     Text(
-                      'PERSPECTIVE:',
-                      style: AppTypography.eyebrow(color: AppColors.charcoal)
-                          .copyWith(fontSize: 10),
+                      'VIEW AS:',
+                      style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
+                          .copyWith(fontSize: 12),
                     ),
-                    const SizedBox(width: 8),
                     _PerspectiveDropdown(controller: controller),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 4),
                   ],
                   MouseRegion(
                     cursor: SystemMouseCursors.click,
@@ -124,7 +128,7 @@ class DemoBanner extends StatelessWidget {
                             ),
                             const SizedBox(width: 5),
                             Text(
-                              'Exit Demo',
+                              'Leave Workspace',
                               style: AppTypography.label(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,

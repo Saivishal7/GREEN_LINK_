@@ -8,10 +8,14 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../theme/app_typography.dart';
 import '../../demo/demo_session_controller.dart';
+import '../../demo/models/demo_persona.dart';
+import '../../household/widgets/quick_report_flow.dart';
 import '../../recovery/services/recovery_controller.dart';
-import '../data/collections_demo_data.dart';
 import '../models/collection_models.dart';
+import '../models/collection_operations_models.dart';
 import '../services/collections_controller.dart';
+import '../widgets/collection_org_dialogs.dart';
+import '../widgets/collection_transaction_panel.dart';
 import '../widgets/report_material_dialog.dart';
 
 /// Collection Coordination workflow page (/collections).
@@ -25,6 +29,7 @@ class CollectionsPage extends StatefulWidget {
 class _CollectionsPageState extends State<CollectionsPage> {
   CollectionStatus? _statusFilter;
   String? _expandedRequestId;
+  String? _selectedCollectorIdFilter;
 
   GlBadgeTone _toneFor(CollectionStatus status) {
     return switch (status) {
@@ -41,6 +46,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
   }
 
   Future<void> _openReportDialog() async {
+    if (demoSessionController.activePerspective ==
+        DemoStakeholderPerspective.household) {
+      final created = await QuickReportFlowDialog.show(context);
+      if (created == true && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Pickup request submitted!'),
+          ),
+        );
+      }
+      return;
+    }
+
     final res = await ReportMaterialDialog.show(context);
     if (res == null) return;
     collectionsController.createRequest(
@@ -57,95 +75,96 @@ class _CollectionsPageState extends State<CollectionsPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Demo Mode: Collection request "${res.title}" created.'),
+        content: Text('Collection request "${res.title}" created.'),
       ),
     );
   }
 
-  Future<void> _assignPartner(CollectionRequest req) async {
-    final partners = CollectionsDemoData.collectionPartners;
-    var selected = partners.first;
+  Future<void> _assignAndSchedule(
+    CollectionRequest req,
+    DemoOrganisationContext org, {
+    bool isReschedule = false,
+  }) async {
+    final staff = collectionsController.staffForOrg(org.id);
+    final currentAssignment = collectionsController.internalAssignmentFor(req.id);
+    final currentSchedule = collectionsController.scheduleFor(req.id);
+    final initialCollector = currentAssignment != null
+        ? staff
+            .where((s) => s.id == currentAssignment.collectorId)
+            .firstOrNull
+        : null;
 
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => Dialog(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Padding(
-              padding: const EdgeInsets.all(AppTokens.spaceLg),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Assign Collection Partner',
-                    style: AppTypography.subheading(fontSize: 20),
-                  ),
-                  const SizedBox(height: AppTokens.spaceMd),
-                  DropdownButtonFormField<({String id, String name, String facility})>(
-                    initialValue: selected,
-                    isExpanded: true,
-                    items: [
-                      for (final p in partners)
-                        DropdownMenuItem(value: p, child: Text(p.name)),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setDialogState(() => selected = v);
-                    },
-                  ),
-                  const SizedBox(height: AppTokens.spaceLg),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      GlButton(
-                        label: 'Cancel',
-                        variant: GlButtonVariant.outline,
-                        onPressed: () => Navigator.of(ctx).pop(false),
-                      ),
-                      const SizedBox(width: 8),
-                      GlButton(
-                        key: const Key('col_assign_confirm'),
-                        label: 'Assign',
-                        onPressed: () => Navigator.of(ctx).pop(true),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    final result = await AssignCollectorAndScheduleDialog.show(
+      context,
+      staff: staff,
+      initialCollector: initialCollector,
+      initialDate: currentSchedule?.pickupDate,
+      initialTimeSlot: currentSchedule?.timeSlot,
+      initialInstructions: currentSchedule?.instructions,
+      isReschedule: isReschedule,
     );
+    if (result == null) return;
 
-    if (confirmed == true) {
-      collectionsController.assignPartner(
-        requestId: req.id,
-        partnerOrgId: selected.id,
-        partnerOrgName: selected.name,
-        targetFacilityName: selected.facility,
-        actorOrgName: demoSessionController.activeOrganisation.name,
-      );
+    final assignedOk = collectionsController.assignInternalCollector(
+      requestId: req.id,
+      actingOrg: org,
+      collector: result.collector,
+      assignedByMemberName: 'Operations Lead (${org.name})',
+      instructions: result.instructions,
+    );
+    if (!assignedOk) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Not authorised to modify another organisation\'s assignment.'),
+          ),
+        );
+      }
+      return;
     }
+
+    collectionsController.scheduleCollection(
+      requestId: req.id,
+      actingOrg: org,
+      pickupDate: result.pickupDate,
+      timeSlot: result.timeSlot,
+      instructions: result.instructions,
+    );
   }
 
   Future<void> _recordCollected(CollectionRequest req) async {
-    final result = await showDialog<({double qty, String note})>(
-      context: context,
-      builder: (_) => _RecordCollectedDialog(
-        initialQty: req.estimatedQuantity,
-        unit: req.unit,
-      ),
+    final result = await RecordCollectionCompletionDialog.show(
+      context,
+      estimatedQty: req.estimatedQuantity,
+      unit: req.unit,
     );
     if (result != null) {
       collectionsController.markCollected(
         requestId: req.id,
         actualQuantity: result.qty,
         actorOrgName: demoSessionController.activeOrganisation.name,
+        discrepancyNote: result.discrepancyNote,
         note: result.note,
+        photo: result.photo,
       );
     }
+  }
+
+  Future<void> _recordPayment(CollectionRequest req) async {
+    final tx = collectionsController.transactionFor(req.id);
+    if (tx == null) return;
+    final res = await RecordPaymentDialog.show(
+      context,
+      outstandingInr: tx.outstandingBalanceInr,
+    );
+    if (res == null) return;
+    collectionsController.recordPayment(
+      requestId: req.id,
+      method: res.method,
+      amountInr: res.amountInr,
+      recordedBy: demoSessionController.activeOrganisation.name,
+      note: res.note,
+    );
   }
 
   void _receiveAtFacility(CollectionRequest req) {
@@ -168,7 +187,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Demo Mode: Received at facility and created Recovery Batch $batchId.',
+          'Received at facility and created Recovery Batch $batchId.',
         ),
       ),
     );
@@ -191,34 +210,63 @@ class _CollectionsPageState extends State<CollectionsPage> {
       builder: (context, _) {
         final org = demoSessionController.activeOrganisation;
         final all = collectionsController.requests;
-        final filtered = _statusFilter == null
+        final orgStaff = collectionsController.staffForOrg(org.id);
+
+        var filtered = _statusFilter == null
             ? all
             : all.where((r) => r.status == _statusFilter).toList();
+        if (_selectedCollectorIdFilter != null) {
+          filtered = filtered.where((r) {
+            final assigned = collectionsController.internalAssignmentFor(r.id);
+            return assigned?.collectorId == _selectedCollectorIdFilter;
+          }).toList();
+        }
 
-        final pendingAssignments = all
+        final now = DateTime.now();
+        final pendingRequests = all
             .where(
               (r) =>
                   r.status == CollectionStatus.materialReported ||
-                  r.status == CollectionStatus.collectionRequested ||
-                  r.status == CollectionStatus.collectionAssigned,
+                  r.status == CollectionStatus.collectionRequested,
             )
             .length;
-        final scheduled = all
-            .where((r) => r.status == CollectionStatus.pickupScheduled)
+        final todaysPickups = all.where((r) {
+          final sched = collectionsController.scheduleFor(r.id)?.pickupDate ??
+              r.scheduledPickupDate;
+          if (sched == null) return false;
+          return sched.year == now.year &&
+              sched.month == now.month &&
+              sched.day == now.day;
+        }).length;
+        final activeCollectors = all
+            .map((r) => collectionsController.internalAssignmentFor(r.id)?.collectorId)
+            .whereType<String>()
+            .toSet()
             .length;
-        final inProgress = all
-            .where(
-              (r) =>
-                  r.status == CollectionStatus.acceptedByPartner ||
-                  r.status == CollectionStatus.collected ||
-                  r.status == CollectionStatus.receivedAtFacility,
-            )
-            .length;
-        final completed =
+        final completedCount =
             all.where((r) => r.status == CollectionStatus.completed).length;
 
+        final totalMaterialCollected = all.fold<double>(
+          0,
+          (sum, r) => sum + (r.actualCollectedQuantity ?? 0),
+        );
+
+        double payableToProviders = 0;
+        double feesReceivable = 0;
+        double outstandingSettlements = 0;
+        for (final r in all) {
+          final tx = collectionsController.transactionFor(r.id);
+          if (tx == null || tx.verifiedQuantity == null) continue;
+          if (tx.transactionType ==
+              CollectionTransactionType.collectorPaysProvider) {
+            payableToProviders += tx.finalPayableAmountInr;
+          } else {
+            feesReceivable += tx.finalPayableAmountInr;
+          }
+          outstandingSettlements += tx.outstandingBalanceInr;
+        }
+
         final canReport = collectionsController.canReportMaterial(org);
-        final canAssign = collectionsController.canAssignPartner(org);
         final canOperate = collectionsController.canOperateCollection(org);
         final canReceive = collectionsController.canReceiveAtFacility(org);
 
@@ -237,11 +285,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 680),
                       child: const GlSectionHeader(
-                        eyebrow: 'Collection Management • Simulated Workflow',
+                        eyebrow: 'Collection Management • Active Operations',
                         badgeTone: GlBadgeTone.vermilion,
-                        title: 'Material Reporting & Collection Coordination',
+                        title: 'Material Reporting & Collection Operations',
                         subtitle:
-                            'Track material intake from initial reporting through partner assignment, pickup scheduling, and facility reception.',
+                            'Accept requests at the organisation level, assign internal collectors, verify quantities, and track payment settlements.',
                       ),
                     ),
                     if (canReport)
@@ -255,19 +303,91 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   ],
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
-                // Summary metrics
+
+                // Collection Organisation Dashboard Metrics
                 Wrap(
+                  key: const Key('col_dashboard_metrics'),
                   spacing: AppTokens.spaceMd,
                   runSpacing: AppTokens.spaceMd,
                   children: [
-                    _ColMetricTile('Total Requests', '${all.length}'),
-                    _ColMetricTile('Pending Assignment', '$pendingAssignments'),
-                    _ColMetricTile('Scheduled Pickups', '$scheduled'),
-                    _ColMetricTile('In Progress', '$inProgress'),
-                    _ColMetricTile('Completed', '$completed'),
+                    _ColMetricTile('Pending Requests', '$pendingRequests'),
+                    _ColMetricTile("Today's Pickups", '$todaysPickups'),
+                    _ColMetricTile('Active Collectors', '$activeCollectors'),
+                    _ColMetricTile('Completed', '$completedCount'),
+                    _ColMetricTile(
+                      'Collected Volume',
+                      '${totalMaterialCollected.toStringAsFixed(0)} kg',
+                    ),
+                    _ColMetricTile(
+                      'Payable to Providers',
+                      '₹${payableToProviders.toStringAsFixed(0)}',
+                    ),
+                    _ColMetricTile(
+                      'Fees Receivable',
+                      '₹${feesReceivable.toStringAsFixed(0)}',
+                    ),
+                    _ColMetricTile(
+                      'Outstanding',
+                      '₹${outstandingSettlements.toStringAsFixed(0)}',
+                    ),
                   ],
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
+
+                // Collector Job Filter (My Assigned Jobs)
+                if (canOperate) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        'COLLECTOR VIEW:',
+                        style: AppTypography.eyebrow(
+                          color: AppColors.charcoalMuted,
+                        ).copyWith(fontSize: 12),
+                      ),
+                      ChoiceChip(
+                        label: const Text('All Jobs'),
+                        selected: _selectedCollectorIdFilter == null,
+                        selectedColor: AppColors.charcoal,
+                        backgroundColor: AppColors.white,
+                        labelStyle: AppTypography.label(
+                          fontSize: 12.5,
+                          color: _selectedCollectorIdFilter == null
+                              ? AppColors.white
+                              : AppColors.charcoal,
+                        ),
+                        side: const BorderSide(color: AppColors.charcoal),
+                        onSelected: (_) =>
+                            setState(() => _selectedCollectorIdFilter = null),
+                      ),
+                      for (final staff in orgStaff)
+                        ChoiceChip(
+                          key: Key('col_filter_staff_${staff.id}'),
+                          label: Text('${staff.name} Jobs'),
+                          selected: _selectedCollectorIdFilter == staff.id,
+                          selectedColor: AppColors.vermilion,
+                          backgroundColor: AppColors.white,
+                          labelStyle: AppTypography.label(
+                            fontSize: 12.5,
+                            color: _selectedCollectorIdFilter == staff.id
+                                ? AppColors.white
+                                : AppColors.charcoal,
+                          ),
+                          side: const BorderSide(color: AppColors.charcoal),
+                          onSelected: (_) => setState(
+                            () => _selectedCollectorIdFilter =
+                                _selectedCollectorIdFilter == staff.id
+                                    ? null
+                                    : staff.id,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppTokens.spaceMd),
+                ],
+
                 // Status filter chips
                 Wrap(
                   spacing: 6,
@@ -308,31 +428,45 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 for (int i = 0; i < filtered.length; i++) ...[
                   _CollectionRequestCard(
                     request: filtered[i],
+                    internalAssignment: collectionsController
+                        .internalAssignmentFor(filtered[i].id),
+                    schedule:
+                        collectionsController.scheduleFor(filtered[i].id),
+                    transaction:
+                        collectionsController.transactionFor(filtered[i].id),
+                    collectionPhoto: collectionsController
+                        .collectionPhotoFor(filtered[i].id),
                     badgeTone: _toneFor(filtered[i].status),
                     isExpanded: _expandedRequestId == filtered[i].id,
-                    canAssign: canAssign,
                     canOperate: canOperate,
+                    canManageAssignment: collectionsController
+                        .canManageCollectionAssignment(filtered[i].id, org),
                     canReceive: canReceive,
                     onToggleExpand: () => setState(() {
                       _expandedRequestId = _expandedRequestId == filtered[i].id
                           ? null
                           : filtered[i].id;
                     }),
-                    onAssignPartner: () => _assignPartner(filtered[i]),
-                    onAccept: () => collectionsController.respondToAssignment(
+                    onAcceptOrg: () =>
+                        collectionsController.acceptRequestByOrg(
                       requestId: filtered[i].id,
-                      accept: true,
-                      actorOrgName: org.name,
+                      org: org,
                     ),
-                    onReject: () => collectionsController.respondToAssignment(
-                      requestId: reqId(filtered[i]),
-                      accept: false,
-                      actorOrgName: org.name,
+                    onAssignAndSchedule: () =>
+                        _assignAndSchedule(filtered[i], org),
+                    onReschedule: () => _assignAndSchedule(
+                      filtered[i],
+                      org,
+                      isReschedule: true,
                     ),
-                    onSchedule: () => collectionsController.schedulePickup(
+                    onCancelAssignment: () =>
+                        collectionsController.cancelCollectorAssignment(
                       requestId: filtered[i].id,
-                      scheduledDate:
-                          DateTime.now().add(const Duration(days: 1)),
+                      actingOrg: org,
+                    ),
+                    onStartCollection: () =>
+                        collectionsController.startCollection(
+                      requestId: filtered[i].id,
                       actorOrgName: org.name,
                     ),
                     onMarkCollected: () => _recordCollected(filtered[i]),
@@ -340,6 +474,17 @@ class _CollectionsPageState extends State<CollectionsPage> {
                     onMarkCompleted: () => collectionsController.markCompleted(
                       requestId: filtered[i].id,
                       actorOrgName: org.name,
+                    ),
+                    onChangeTxType: (type) =>
+                        collectionsController.setTransactionType(
+                      requestId: filtered[i].id,
+                      type: type,
+                    ),
+                    onRecordPayment: () => _recordPayment(filtered[i]),
+                    onMarkSettled: () =>
+                        collectionsController.markPaymentSettled(
+                      requestId: filtered[i].id,
+                      actorName: org.name,
                     ),
                     onOpenRecovery: () => context.go(AppRoutes.recovery),
                   ),
@@ -353,8 +498,6 @@ class _CollectionsPageState extends State<CollectionsPage> {
       },
     );
   }
-
-  String reqId(CollectionRequest r) => r.id;
 }
 
 class _ColMetricTile extends StatelessWidget {
@@ -374,10 +517,10 @@ class _ColMetricTile extends StatelessWidget {
           Text(
             label.toUpperCase(),
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 4),
-          Text(value, style: AppTypography.metric(fontSize: 28)),
+          Text(value, style: AppTypography.metric(fontSize: 26)),
         ],
       ),
     );
@@ -386,41 +529,61 @@ class _ColMetricTile extends StatelessWidget {
 
 class _CollectionRequestCard extends StatelessWidget {
   final CollectionRequest request;
+  final InternalCollectorAssignment? internalAssignment;
+  final CollectionSchedule? schedule;
+  final CollectionTransaction? transaction;
+  final GlPickedImage? collectionPhoto;
   final GlBadgeTone badgeTone;
   final bool isExpanded;
-  final bool canAssign;
   final bool canOperate;
+  final bool canManageAssignment;
   final bool canReceive;
   final VoidCallback onToggleExpand;
-  final VoidCallback onAssignPartner;
-  final VoidCallback onAccept;
-  final VoidCallback onReject;
-  final VoidCallback onSchedule;
+  final VoidCallback onAcceptOrg;
+  final VoidCallback onAssignAndSchedule;
+  final VoidCallback onReschedule;
+  final VoidCallback onCancelAssignment;
+  final VoidCallback onStartCollection;
   final VoidCallback onMarkCollected;
   final VoidCallback onReceiveAtFacility;
   final VoidCallback onMarkCompleted;
+  final ValueChanged<CollectionTransactionType> onChangeTxType;
+  final VoidCallback onRecordPayment;
+  final VoidCallback onMarkSettled;
   final VoidCallback onOpenRecovery;
 
   const _CollectionRequestCard({
     required this.request,
+    required this.internalAssignment,
+    required this.schedule,
+    required this.transaction,
+    required this.collectionPhoto,
     required this.badgeTone,
     required this.isExpanded,
-    required this.canAssign,
     required this.canOperate,
+    required this.canManageAssignment,
     required this.canReceive,
     required this.onToggleExpand,
-    required this.onAssignPartner,
-    required this.onAccept,
-    required this.onReject,
-    required this.onSchedule,
+    required this.onAcceptOrg,
+    required this.onAssignAndSchedule,
+    required this.onReschedule,
+    required this.onCancelAssignment,
+    required this.onStartCollection,
     required this.onMarkCollected,
     required this.onReceiveAtFacility,
     required this.onMarkCompleted,
+    required this.onChangeTxType,
+    required this.onRecordPayment,
+    required this.onMarkSettled,
     required this.onOpenRecovery,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isOpen = request.status == CollectionStatus.materialReported ||
+        request.status == CollectionStatus.collectionRequested ||
+        request.status == CollectionStatus.rejected;
+
     return GlCard(
       backgroundColor: AppColors.white,
       child: Column(
@@ -441,7 +604,10 @@ class _CollectionRequestCard extends StatelessWidget {
                     request.id,
                     style: AppTypography.eyebrow(color: AppColors.vermilion),
                   ),
-                  GlStatusBadge(label: request.materialCategory, tone: GlBadgeTone.ivory),
+                  GlStatusBadge(
+                    label: request.materialCategory,
+                    tone: GlBadgeTone.ivory,
+                  ),
                   GlStatusBadge(label: request.status.label, tone: badgeTone),
                 ],
               ),
@@ -458,15 +624,50 @@ class _CollectionRequestCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Source: ${request.sourceOrgName} • Pickup: ${request.pickupAddress}',
+            'Provider: ${request.sourceOrgName} • Pickup: ${request.pickupAddress} • Contact: ${request.contactInfo}',
             style: AppTypography.body(color: AppColors.charcoalMuted)
                 .copyWith(fontSize: 13),
           ),
-          if (request.assignment != null) ...[
+          if (request.assignment != null || internalAssignment != null) ...[
             const SizedBox(height: 4),
             Text(
-              'Partner: ${request.assignment!.partnerOrgName}${request.assignment!.targetFacilityName != null ? ' → ${request.assignment!.targetFacilityName}' : ''}',
-              style: AppTypography.label(fontSize: 13),
+              'Collection Org: ${internalAssignment?.collectionOrgName ?? request.assignment?.partnerOrgName}'
+              '${internalAssignment != null ? ' • Collector: ${internalAssignment!.collectorName}' : ''}',
+              style: AppTypography.label(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+          if (schedule != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              'Scheduled: ${schedule!.pickupDate.day}/${schedule!.pickupDate.month}/${schedule!.pickupDate.year} (${schedule!.timeSlot})'
+              '${schedule!.rescheduledCount > 0 ? ' • Rescheduled ${schedule!.rescheduledCount}x' : ''}',
+              style: AppTypography.body(color: AppColors.charcoalMuted)
+                  .copyWith(fontSize: 12.5),
+            ),
+          ],
+          if (collectionPhoto != null) ...[
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+              child: Image.memory(
+                collectionPhoto!.bytes,
+                height: 90,
+                width: 150,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+          if (transaction != null) ...[
+            const SizedBox(height: AppTokens.spaceMd),
+            CollectionTransactionPanel(
+              transaction: transaction!,
+              canManagePayments: canOperate && canManageAssignment,
+              onChangeType: onChangeTxType,
+              onRecordPayment: onRecordPayment,
+              onMarkSettled: onMarkSettled,
             ),
           ],
           const SizedBox(height: AppTokens.spaceMd),
@@ -474,52 +675,58 @@ class _CollectionRequestCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              if (canAssign &&
-                  (request.status == CollectionStatus.materialReported ||
-                      request.status == CollectionStatus.collectionRequested ||
-                      request.status == CollectionStatus.rejected))
+              if (canOperate && isOpen)
                 GlButton(
-                  key: Key('col_assign_${request.id}'),
-                  label: 'Assign Partner',
+                  key: Key('col_accept_org_${request.id}'),
+                  label: 'Accept Collection',
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  onPressed: onAssignPartner,
+                  onPressed: onAcceptOrg,
                 ),
-              if (canOperate &&
-                  request.status == CollectionStatus.collectionAssigned) ...[
+              if (canManageAssignment &&
+                  (request.status == CollectionStatus.acceptedByPartner ||
+                      request.status == CollectionStatus.collectionAssigned))
                 GlButton(
-                  key: Key('col_accept_${request.id}'),
-                  label: 'Accept Assignment',
+                  key: Key('col_assign_staff_${request.id}'),
+                  label: 'Assign Collector & Schedule',
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  onPressed: onAccept,
+                  onPressed: onAssignAndSchedule,
                 ),
+              if (canManageAssignment &&
+                  request.status == CollectionStatus.pickupScheduled) ...[
                 GlButton(
-                  label: 'Reject',
+                  key: Key('col_reschedule_${request.id}'),
+                  label: 'Reschedule',
                   variant: GlButtonVariant.outline,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  onPressed: onReject,
+                  onPressed: onReschedule,
                 ),
-              ],
-              if (canOperate &&
-                  request.status == CollectionStatus.acceptedByPartner)
                 GlButton(
-                  key: Key('col_schedule_${request.id}'),
-                  label: 'Schedule Pickup',
+                  key: Key('col_cancel_assign_${request.id}'),
+                  label: 'Cancel Assignment',
+                  variant: GlButtonVariant.outline,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  onPressed: onSchedule,
+                  onPressed: onCancelAssignment,
                 ),
-              if (canOperate &&
-                  request.status == CollectionStatus.pickupScheduled)
+                GlButton(
+                  key: Key('col_start_${request.id}'),
+                  label: 'Start Collection',
+                  variant: GlButtonVariant.outline,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  onPressed: onStartCollection,
+                ),
                 GlButton(
                   key: Key('col_collect_${request.id}'),
-                  label: 'Mark Collected',
+                  label: 'Confirm Material Received',
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   onPressed: onMarkCollected,
                 ),
+              ],
               if (canReceive && request.status == CollectionStatus.collected)
                 GlButton(
                   key: Key('col_receive_${request.id}'),
@@ -531,7 +738,8 @@ class _CollectionRequestCard extends StatelessWidget {
               if (canReceive &&
                   request.status == CollectionStatus.receivedAtFacility)
                 GlButton(
-                  label: 'Complete Collection',
+                  key: Key('col_complete_${request.id}'),
+                  label: 'Mark Collection Completed',
                   variant: GlButtonVariant.secondary,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -562,7 +770,7 @@ class _CollectionRequestCard extends StatelessWidget {
             Text(
               'CHAIN-OF-CUSTODY TIMELINE',
               style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                  .copyWith(fontSize: 10),
+                  .copyWith(fontSize: 12),
             ),
             const SizedBox(height: 8),
             for (final h in request.history)
@@ -593,97 +801,3 @@ class _CollectionRequestCard extends StatelessWidget {
     );
   }
 }
-
-class _RecordCollectedDialog extends StatefulWidget {
-  final double initialQty;
-  final String unit;
-
-  const _RecordCollectedDialog({
-    required this.initialQty,
-    required this.unit,
-  });
-
-  @override
-  State<_RecordCollectedDialog> createState() => _RecordCollectedDialogState();
-}
-
-class _RecordCollectedDialogState extends State<_RecordCollectedDialog> {
-  late final TextEditingController _qtyCtrl;
-  final _noteCtrl = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _qtyCtrl = TextEditingController(
-      text: widget.initialQty.toStringAsFixed(0),
-    );
-  }
-
-  @override
-  void dispose() {
-    _qtyCtrl.dispose();
-    _noteCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppTokens.spaceLg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Record Collected Quantity',
-                style: AppTypography.subheading(fontSize: 20),
-              ),
-              const SizedBox(height: AppTokens.spaceMd),
-              GlTextField(
-                key: const Key('col_actual_qty_field'),
-                controller: _qtyCtrl,
-                label: 'Actual Collected (${widget.unit})',
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: AppTokens.spaceMd),
-              GlTextField(
-                controller: _noteCtrl,
-                label: 'Collection Notes (Optional)',
-                maxLines: 2,
-              ),
-              const SizedBox(height: AppTokens.spaceLg),
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  GlButton(
-                    label: 'Cancel',
-                    variant: GlButtonVariant.outline,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  GlButton(
-                    key: const Key('col_mark_collected_confirm'),
-                    label: 'Confirm Collected',
-                    onPressed: () {
-                      final qty = double.tryParse(_qtyCtrl.text.trim()) ??
-                          widget.initialQty;
-                      Navigator.of(context).pop((
-                        qty: qty,
-                        note: _noteCtrl.text.trim(),
-                      ));
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-

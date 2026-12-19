@@ -175,7 +175,7 @@ class _FeaturedStreamCard extends StatelessWidget {
                       child: Text(
                         stream.mechanism.toUpperCase(),
                         overflow: TextOverflow.ellipsis,
-                        style: AppTypography.eyebrow().copyWith(fontSize: 10),
+                        style: AppTypography.eyebrow().copyWith(fontSize: 12),
                       ),
                     ),
                   ),
@@ -260,7 +260,7 @@ class _CompactStreamCard extends StatelessWidget {
                     stream.mechanism.toUpperCase(),
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                        .copyWith(fontSize: 10),
+                        .copyWith(fontSize: 12),
                   ),
                 ),
               ),
@@ -314,7 +314,7 @@ class _StreamMetaRow extends StatelessWidget {
           child: Text(
             label,
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
         ),
         Expanded(

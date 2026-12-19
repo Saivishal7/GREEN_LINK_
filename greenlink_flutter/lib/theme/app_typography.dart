@@ -61,7 +61,7 @@ abstract final class AppTypography {
 
   static TextStyle bodyLarge({Color color = AppColors.charcoal}) {
     return GoogleFonts.dmSans(
-      fontSize: 18,
+      fontSize: 19,
       fontWeight: FontWeight.w400,
       height: 1.55,
       color: color,
@@ -70,7 +70,7 @@ abstract final class AppTypography {
 
   static TextStyle body({Color color = AppColors.charcoal}) {
     return GoogleFonts.dmSans(
-      fontSize: 15,
+      fontSize: 16,
       fontWeight: FontWeight.w400,
       height: 1.55,
       color: color,
@@ -78,7 +78,7 @@ abstract final class AppTypography {
   }
 
   static TextStyle label({
-    double fontSize = 13,
+    double fontSize = 14,
     FontWeight fontWeight = FontWeight.w600,
     Color color = AppColors.charcoal,
   }) {
@@ -92,9 +92,9 @@ abstract final class AppTypography {
 
   static TextStyle eyebrow({Color color = AppColors.charcoal}) {
     return GoogleFonts.dmSans(
-      fontSize: 12,
+      fontSize: 12.5,
       fontWeight: FontWeight.w700,
-      letterSpacing: 1.4,
+      letterSpacing: 1.3,
       color: color,
     );
   }
@@ -108,20 +108,20 @@ abstract final class AppTypography {
       headlineSmall: subheading(fontSize: 22),
       titleLarge: subheading(fontSize: 20),
       titleMedium: GoogleFonts.dmSans(
-        fontSize: 16,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.charcoal,
       ),
       bodyLarge: bodyLarge(),
       bodyMedium: body(),
       bodySmall: GoogleFonts.dmSans(
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: FontWeight.w400,
-        height: 1.45,
+        height: 1.5,
         color: AppColors.charcoalMuted,
       ),
-      labelLarge: label(fontSize: 15, fontWeight: FontWeight.w700),
-      labelMedium: label(fontSize: 13),
+      labelLarge: label(fontSize: 16, fontWeight: FontWeight.w700),
+      labelMedium: label(fontSize: 14),
       labelSmall: eyebrow(),
     );
   }

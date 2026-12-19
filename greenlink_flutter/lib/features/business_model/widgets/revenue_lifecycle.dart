@@ -156,7 +156,7 @@ class _StageChip extends StatelessWidget {
                 stage.stepNumber,
                 style: AppTypography.eyebrow(
                   color: isSelected ? AppColors.mustard : AppColors.vermilion,
-                ).copyWith(fontSize: 11),
+                ).copyWith(fontSize: 12.5),
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -214,7 +214,7 @@ class _StageDetailColumn extends StatelessWidget {
                   Text(
                     'STAGE ${stage.stepNumber} • ${stage.subtitle.toUpperCase()}',
                     style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                        .copyWith(fontSize: 10),
+                        .copyWith(fontSize: 12),
                   ),
                   Text(
                     stage.title,
@@ -229,7 +229,7 @@ class _StageDetailColumn extends StatelessWidget {
         Text(
           'ACTIVITY',
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 10),
+              .copyWith(fontSize: 12),
         ),
         const SizedBox(height: 4),
         Text(stage.activity, style: AppTypography.bodyLarge()),
@@ -237,7 +237,7 @@ class _StageDetailColumn extends StatelessWidget {
         Text(
           'PARTICIPATING STAKEHOLDERS',
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 10),
+              .copyWith(fontSize: 12),
         ),
         const SizedBox(height: 8),
         Wrap(
@@ -287,7 +287,7 @@ class _BranchingPathCard extends StatelessWidget {
           Text(
             'WHO PAYS',
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 4),
           Text(

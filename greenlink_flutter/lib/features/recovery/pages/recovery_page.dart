@@ -110,7 +110,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Demo Mode: Output published to Marketplace as ${confirmedListing.id} (${confirmedListing.status.label}).',
+            'Output published to Marketplace as ${confirmedListing.id} (${confirmedListing.status.label}).',
           ),
         ),
       );
@@ -280,7 +280,7 @@ class _RecMetricTile extends StatelessWidget {
           Text(
             label.toUpperCase(),
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 4),
           Text(value, style: AppTypography.metric(fontSize: 28)),
@@ -416,7 +416,7 @@ class _RecoveryBatchCard extends StatelessWidget {
             Text(
               'RECOVERY OPERATIONS',
               style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                  .copyWith(fontSize: 10),
+                  .copyWith(fontSize: 12),
             ),
             const SizedBox(height: 6),
             for (final op in batch.operations)
@@ -466,7 +466,7 @@ class _RecoveryBatchCard extends StatelessWidget {
             Text(
               'RECOVERED OUTPUTS & MARKETPLACE LINKS (${batch.outputs.length})',
               style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                  .copyWith(fontSize: 10),
+                  .copyWith(fontSize: 12),
             ),
             const SizedBox(height: 8),
             for (final out in batch.outputs)
@@ -581,7 +581,7 @@ class _MassStat extends StatelessWidget {
         Text(
           label,
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 9),
+              .copyWith(fontSize: 12),
         ),
         Text(value, style: AppTypography.label(fontSize: 14)),
       ],

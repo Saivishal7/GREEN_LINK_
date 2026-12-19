@@ -81,7 +81,7 @@ class ProfilePreferencesSection extends StatelessWidget {
             initialValue: profile.themePreference,
             isExpanded: true,
             decoration: const InputDecoration(
-              labelText: 'Theme Preference (Demo Preview)',
+              labelText: 'Theme Preference',
             ),
             items: [
               for (final theme in _themePreviews)
@@ -93,7 +93,7 @@ class ProfilePreferencesSection extends StatelessWidget {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text(
-                      'Theme preference saved for this Demo Mode session.',
+                      'Theme preference updated.',
                     ),
                   ),
                 );

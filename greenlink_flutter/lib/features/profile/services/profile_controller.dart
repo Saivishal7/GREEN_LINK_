@@ -51,7 +51,7 @@ class ProfileController extends ChangeNotifier {
   }
 
   void simulatePasswordChange() {
-    _lastPasswordUpdatedLabel = 'Just now (Simulated in Demo Mode)';
+    _lastPasswordUpdatedLabel = 'Just now';
     notifyListeners();
   }
 

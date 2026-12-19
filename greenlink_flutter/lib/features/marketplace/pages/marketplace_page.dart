@@ -130,7 +130,7 @@ class _MarketplacePageState extends State<MarketplacePage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Demo Mode: Listing "${created.name}" saved as ${created.status.label}.',
+            'Listing "${created.name}" saved as ${created.status.label}.',
           ),
         ),
       );
@@ -149,7 +149,7 @@ class _MarketplacePageState extends State<MarketplacePage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Demo Mode: Listing updated locally.'),
+          content: Text('Listing updated.'),
         ),
       );
     }
@@ -255,7 +255,7 @@ class _MarketplacePageState extends State<MarketplacePage> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Demo Mode: Listing $id marked ${status.label}.',
+                            'Listing $id marked ${status.label}.',
                           ),
                         ),
                       );
@@ -270,7 +270,7 @@ class _MarketplacePageState extends State<MarketplacePage> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Demo Mode: Enquiry $id updated to ${status.label}.',
+                            'Enquiry $id updated to ${status.label}.',
                           ),
                         ),
                       );
@@ -444,9 +444,9 @@ class _MarketplacePageState extends State<MarketplacePage> {
         ),
         const SizedBox(height: AppTokens.spaceMd),
         Text(
-          'SHOWING ${filtered.length} RECOVERED MATERIAL LOTS (SIMULATED)',
+          'SHOWING ${filtered.length} RECOVERED MATERIAL LOTS',
           style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 11),
+              .copyWith(fontSize: 12.5),
         ),
         const SizedBox(height: AppTokens.spaceMd),
         if (filtered.isEmpty)

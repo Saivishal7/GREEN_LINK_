@@ -51,14 +51,14 @@ class EnquiriesTab extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Simulated B2B negotiation & purchase request tracking. No live payment or binding order is created.',
+                    'Track B2B material negotiations and purchase requests.',
                     style: AppTypography.body(color: AppColors.charcoalMuted)
                         .copyWith(fontSize: 13),
                   ),
                 ],
               ),
               const GlStatusBadge(
-                label: 'Simulated Workflow',
+                label: 'Active Enquiries',
                 tone: GlBadgeTone.ivory,
               ),
             ],
@@ -120,7 +120,7 @@ class _EnquiryRow extends StatelessWidget {
                   Text(
                     enquiry.id,
                     style: AppTypography.eyebrow(color: AppColors.vermilion)
-                        .copyWith(fontSize: 10),
+                        .copyWith(fontSize: 12),
                   ),
                   GlStatusBadge(
                     label: enquiry.isPurchaseRequest

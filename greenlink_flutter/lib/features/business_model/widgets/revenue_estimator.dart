@@ -388,7 +388,7 @@ class _RevenueEstimatorSectionState extends State<RevenueEstimatorSection> {
                 'ESTIMATED TOTAL MONTHLY REVENUE',
                 style: AppTypography.eyebrow(
                   color: AppColors.ivory.withValues(alpha: 0.75),
-                ).copyWith(fontSize: 10),
+                ).copyWith(fontSize: 12),
               ),
               const SizedBox(height: 6),
               Text(
@@ -421,7 +421,7 @@ class _RevenueEstimatorSectionState extends State<RevenueEstimatorSection> {
                     Text(
                       'ESTIMATED ANNUAL REVENUE',
                       style: AppTypography.eyebrow(color: AppColors.mustard)
-                          .copyWith(fontSize: 10),
+                          .copyWith(fontSize: 12),
                     ),
                     Text(
                       RevenueEstimatorService.formatInr(
@@ -448,7 +448,7 @@ class _RevenueEstimatorSectionState extends State<RevenueEstimatorSection> {
               Text(
                 'LIVE STREAM BREAKDOWN',
                 style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                    .copyWith(fontSize: 10),
+                    .copyWith(fontSize: 12),
               ),
               const SizedBox(height: AppTokens.spaceMd),
               for (final (label, amount, color, formula) in items) ...[
@@ -618,7 +618,7 @@ class _BreakdownRow extends StatelessWidget {
         Text(
           formula,
           style: AppTypography.body(color: AppColors.charcoalMuted)
-              .copyWith(fontSize: 11),
+              .copyWith(fontSize: 12.5),
         ),
         const SizedBox(height: 6),
         ClipRRect(

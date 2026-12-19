@@ -81,7 +81,7 @@ class _ProfilePersonalSectionState extends State<ProfilePersonalSection> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'Profile updated in Demo Mode (not persisted to backend).',
+          'Profile details updated.',
         ),
       ),
     );
@@ -127,20 +127,23 @@ class _ProfilePersonalSectionState extends State<ProfilePersonalSection> {
                     ),
                   ),
                   const SizedBox(width: 14),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        p.fullName,
-                        style: AppTypography.subheading(fontSize: 22),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        p.designation,
-                        style: AppTypography.body(color: AppColors.charcoalMuted)
-                            .copyWith(fontSize: 13),
-                      ),
-                    ],
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          p.fullName,
+                          style: AppTypography.subheading(fontSize: 22),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          p.designation,
+                          style: AppTypography.body(
+                            color: AppColors.charcoalMuted,
+                          ).copyWith(fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -251,7 +254,7 @@ class _InfoField extends StatelessWidget {
           Text(
             label.toUpperCase(),
             style: AppTypography.eyebrow(color: AppColors.charcoalMuted)
-                .copyWith(fontSize: 10),
+                .copyWith(fontSize: 12),
           ),
           const SizedBox(height: 3),
           Text(

@@ -6,6 +6,14 @@ import '../models/profile_models.dart';
 abstract final class ProfileDemoData {
   static const Map<DemoStakeholderPerspective, UserProfileModel>
       profilesByPerspective = {
+    DemoStakeholderPerspective.household: UserProfileModel(
+      fullName: 'Ananya Iyer',
+      email: 'ananya.iyer@example.in',
+      phone: '+91 98451 11223',
+      designation: 'Household Contributor',
+      memberRole: OrganisationPermission.member,
+      accountCreatedDate: '18 Feb 2026',
+    ),
     DemoStakeholderPerspective.materialProvider: UserProfileModel(
       fullName: 'Vikramaditya Nair',
       email: 'vikram.nair@apextechcampus.in',

@@ -34,7 +34,7 @@ class OrgSettingsTab extends StatelessWidget {
                 style: AppTypography.subheading(fontSize: 22),
               ),
               const GlStatusBadge(
-                label: 'Demo Preview',
+                label: 'Workspace Settings',
                 tone: GlBadgeTone.ivory,
               ),
             ],
