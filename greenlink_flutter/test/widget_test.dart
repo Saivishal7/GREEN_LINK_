@@ -1,15 +1,156 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_test/flutter_test.dart';
-//
-// import 'package:greenlink/main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:greenlink/core/constants/app_routes.dart';
+import 'package:greenlink/features/demo/demo_session_controller.dart';
+import 'package:greenlink/features/demo/models/demo_persona.dart';
+import 'package:greenlink/features/demo/widgets/demo_banner.dart';
+import 'package:greenlink/main.dart';
+import 'package:greenlink/routing/app_router.dart';
 
 void main() {
-  // Add your app tests here
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
+  setUp(() {
+    demoSessionController.exitDemo();
+  });
+
+  Future<void> pumpAtSize(WidgetTester tester, Size size) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    appRouter.go(AppRoutes.landing);
+    await tester.pumpWidget(const GreenLinkApp());
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Landing page renders without overflow on desktop (1440x900)',
+      (tester) async {
+    await pumpAtSize(tester, const Size(1440, 900));
+
+    expect(find.text('Nothing Goes\nTo Waste.'), findsOneWidget);
+    expect(find.text('Explore GreenLink Demo'), findsOneWidget);
+    expect(find.text('Start Your Journey'), findsWidgets);
+    expect(find.text('Explore The Ecosystem'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Landing page renders without overflow on tablet (800x1024)',
+      (tester) async {
+    await pumpAtSize(tester, const Size(800, 1024));
+
+    expect(find.text('Nothing Goes\nTo Waste.'), findsOneWidget);
+    expect(find.byTooltip('Open navigation menu'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'Landing page renders without overflow on mobile (390x844) and opens drawer',
+      (tester) async {
+    await pumpAtSize(tester, const Size(390, 844));
+
+    expect(find.text('Nothing Goes\nTo Waste.'), findsOneWidget);
+    final menuButton = find.byTooltip('Open navigation menu');
+    expect(menuButton, findsOneWidget);
+
+    await tester.tap(menuButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ecosystem'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'Demo Mode entry, persona switching, sidebar navigation, and exit on desktop (1440x900)',
+      (tester) async {
+    await pumpAtSize(tester, const Size(1440, 900));
+
+    // Enter Demo Mode from Landing Page
+    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.pumpAndSettle();
+
+    expect(demoSessionController.isDemoActive, isTrue);
+    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.text('Circular Operations Dashboard'), findsOneWidget);
+    expect(find.text('Apex Tech Campus Bengaluru'), findsWidgets);
+
+    // Switch perspective to Recycler via DemoBanner dropdown
+    await tester.tap(
+      find.descendant(
+        of: find.byType(DemoBanner),
+        matching: find.text('Material Provider'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Recycler').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      demoSessionController.activePerspective,
+      DemoStakeholderPerspective.recycler,
+    );
+    expect(find.text('TerraCore Metals & Polymers'), findsWidgets);
+
+    // Sidebar navigation across workspace routes
+    await tester.tap(find.text('Marketplace'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recovered Material Marketplace'), findsOneWidget);
+
+    await tester.tap(find.text('Business Model'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Turning Circular Impact Into Sustainable Revenue.'),
+      findsOneWidget,
+    );
+
+    // Exit Demo Mode returns to Landing Page
+    await tester.tap(find.text('Exit Demo').first);
+    await tester.pumpAndSettle();
+
+    expect(demoSessionController.isDemoActive, isFalse);
+    expect(find.text('Nothing Goes\nTo Waste.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Workspace AppShell renders without overflow on tablet (800x1024)',
+      (tester) async {
+    await pumpAtSize(tester, const Size(800, 1024));
+
+    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.byTooltip('Open workspace menu'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Open workspace menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Map Explorer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Location-Based Partner Discovery'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Workspace AppShell renders without overflow on mobile (390x844)',
+      (tester) async {
+    await pumpAtSize(tester, const Size(390, 844));
+
+    await tester.tap(find.text('Explore GreenLink Demo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('DEMO MODE'), findsOneWidget);
+    expect(find.byTooltip('Open workspace menu'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Open workspace menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Collections'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Collection Coordination'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
