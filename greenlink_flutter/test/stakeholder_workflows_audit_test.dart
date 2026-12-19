@@ -95,7 +95,6 @@ void main() {
           orgs[DemoStakeholderPerspective.repairRefurbishmentPartner]!;
       final recyclerOrg = orgs[DemoStakeholderPerspective.recycler]!;
       final buyerOrg = orgs[DemoStakeholderPerspective.manufacturerBuyer]!;
-      final adminOrg = orgs[DemoStakeholderPerspective.platformAdmin]!;
 
       // Capability guard checks
       expect(collectionsController.canReportMaterial(providerOrg), isTrue);

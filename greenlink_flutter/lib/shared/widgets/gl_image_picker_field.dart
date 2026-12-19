@@ -247,3 +247,4 @@ class _GlImagePickerFieldState extends State<GlImagePickerField> {
     );
   }
 }
+

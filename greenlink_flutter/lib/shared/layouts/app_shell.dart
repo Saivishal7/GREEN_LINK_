@@ -52,6 +52,11 @@ const List<_ShellNavItem> _shellNavItems = [
     icon: Icons.recycling_rounded,
   ),
   _ShellNavItem(
+    label: 'Repair Services',
+    route: AppRoutes.repairs,
+    icon: Icons.build_circle_outlined,
+  ),
+  _ShellNavItem(
     label: 'Map Explorer',
     route: AppRoutes.mapExplorer,
     icon: Icons.map_outlined,
@@ -65,6 +70,39 @@ const List<_ShellNavItem> _shellNavItems = [
     label: 'Profile',
     route: AppRoutes.profile,
     icon: Icons.person_outline_rounded,
+  ),
+];
+
+const List<_ShellNavItem> _adminNavItems = [
+  _ShellNavItem(
+    label: 'Overview',
+    route: AppRoutes.dashboard,
+    icon: Icons.grid_view_rounded,
+  ),
+  _ShellNavItem(
+    label: 'Material Registry',
+    route: AppRoutes.adminRegistry,
+    icon: Icons.qr_code_2_rounded,
+  ),
+  _ShellNavItem(
+    label: 'Transactions',
+    route: AppRoutes.adminTransactions,
+    icon: Icons.receipt_long_outlined,
+  ),
+  _ShellNavItem(
+    label: 'Investigations',
+    route: AppRoutes.adminInvestigations,
+    icon: Icons.policy_outlined,
+  ),
+  _ShellNavItem(
+    label: 'Organisation Verification',
+    route: AppRoutes.adminVerification,
+    icon: Icons.verified_user_outlined,
+  ),
+  _ShellNavItem(
+    label: 'Audit Activity',
+    route: AppRoutes.adminAudit,
+    icon: Icons.history_edu_outlined,
   ),
 ];
 
@@ -86,7 +124,10 @@ class AppShell extends StatelessWidget {
         location.startsWith('${AppRoutes.notifications}/')) {
       return 'Notifications';
     }
-    for (final item in _shellNavItems) {
+    if (location.startsWith('/admin/passport/')) {
+      return 'Material Passport';
+    }
+    for (final item in [..._adminNavItems, ..._shellNavItems]) {
       if (location == item.route || location.startsWith('${item.route}/')) {
         return item.label;
       }
@@ -291,7 +332,10 @@ class _SidebarContent extends StatelessWidget {
                       ).copyWith(fontSize: 12),
                     ),
                   ),
-                  for (final item in _shellNavItems) ...[
+                  for (final item in (demoSessionController.activePerspective ==
+                          DemoStakeholderPerspective.platformAdmin
+                      ? _adminNavItems
+                      : _shellNavItems)) ...[
                     _SidebarNavTile(
                       item: item,
                       isActive: currentLocation == item.route ||
@@ -625,8 +669,40 @@ class _MobileBottomNav extends StatelessWidget {
     ),
   ];
 
+  static const List<({String label, String route, IconData icon})> _adminTabs = [
+    (
+      label: 'Overview',
+      route: AppRoutes.dashboard,
+      icon: Icons.grid_view_rounded,
+    ),
+    (
+      label: 'Registry',
+      route: AppRoutes.adminRegistry,
+      icon: Icons.qr_code_2_rounded,
+    ),
+    (
+      label: 'Txns',
+      route: AppRoutes.adminTransactions,
+      icon: Icons.receipt_long_outlined,
+    ),
+    (
+      label: 'Alerts',
+      route: AppRoutes.adminInvestigations,
+      icon: Icons.policy_outlined,
+    ),
+    (
+      label: 'Verify',
+      route: AppRoutes.adminVerification,
+      icon: Icons.verified_user_outlined,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final activeTabs = demoSessionController.activePerspective ==
+            DemoStakeholderPerspective.platformAdmin
+        ? _adminTabs
+        : _tabs;
     return Container(
       key: const Key('mobile_bottom_nav'),
       decoration: const BoxDecoration(
@@ -644,7 +720,7 @@ class _MobileBottomNav extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           child: Row(
             children: [
-              for (final tab in _tabs)
+              for (final tab in activeTabs)
                 Expanded(
                   child: _MobileNavTab(
                     label: tab.label,

@@ -269,6 +269,12 @@ class _MainSpecsColumn extends StatelessWidget {
               ),
               const SizedBox(height: AppTokens.spaceMd),
               _SpecRow(label: 'Listing ID', value: listing.id),
+              if (listing.batchId.isNotEmpty)
+                _SpecRow(
+                  key: const Key('detail_batch_id'),
+                  label: 'Batch ID',
+                  value: listing.batchId,
+                ),
               _SpecRow(label: 'Material Grade', value: listing.grade),
               if (listing.purityPercent != null)
                 _SpecRow(
@@ -444,7 +450,7 @@ class _SpecRow extends StatelessWidget {
   final String label;
   final String value;
 
-  const _SpecRow({required this.label, required this.value});
+  const _SpecRow({super.key, required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {

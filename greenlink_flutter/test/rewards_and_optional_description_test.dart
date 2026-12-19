@@ -199,6 +199,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byKey(const Key('household_green_points_tap')), findsOneWidget);
+        await tester.ensureVisible(
+          find.byKey(const Key('household_green_points_tap')),
+        );
         await tester.tap(find.byKey(const Key('household_green_points_tap')));
         await tester.pumpAndSettle();
 
@@ -342,7 +345,7 @@ void main() {
         await tester.tap(find.byKey(const Key('listing_publish_button')));
         await tester.pumpAndSettle();
         expect(submitted, isNull);
-        expect(find.text('Material name is required'), findsOneWidget);
+        expect(find.text('Quantity is required'), findsOneWidget);
 
         // Fill mandatory fields, leave description empty
         await tester.enterText(

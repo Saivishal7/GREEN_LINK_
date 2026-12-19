@@ -294,6 +294,13 @@ abstract final class DashboardDemoData {
 
     if (_hasAny(org, ['Repair', 'Refurbishment'])) {
       actions.add(const DashboardQuickAction(
+        id: 'qa-repair-requests',
+        label: 'Repair Service Requests',
+        subtitle: 'Incoming household & device repair jobs',
+        icon: Icons.build_circle_outlined,
+        targetRoute: AppRoutes.repairs,
+      ));
+      actions.add(const DashboardQuickAction(
         id: 'qa-assess',
         label: 'Assess Material Condition',
         subtitle: '18 units awaiting triage',

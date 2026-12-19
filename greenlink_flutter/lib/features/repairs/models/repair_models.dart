@@ -79,6 +79,7 @@ class RepairRequest {
   final DateTime preferredServiceDate;
   final String contactDetails;
   final RepairRequestStatus status;
+  final String? assignedRepairOrgId;
   final String? assignedRepairOrgName;
   final RepairQuotation? quotation;
   final DateTime createdAt;
@@ -95,6 +96,7 @@ class RepairRequest {
     required this.preferredServiceDate,
     required this.contactDetails,
     required this.status,
+    this.assignedRepairOrgId,
     this.assignedRepairOrgName,
     this.quotation,
     required this.createdAt,
@@ -103,6 +105,7 @@ class RepairRequest {
 
   RepairRequest copyWith({
     RepairRequestStatus? status,
+    String? assignedRepairOrgId,
     String? assignedRepairOrgName,
     RepairQuotation? quotation,
     List<RepairStatusHistory>? history,
@@ -118,6 +121,7 @@ class RepairRequest {
       preferredServiceDate: preferredServiceDate,
       contactDetails: contactDetails,
       status: status ?? this.status,
+      assignedRepairOrgId: assignedRepairOrgId ?? this.assignedRepairOrgId,
       assignedRepairOrgName:
           assignedRepairOrgName ?? this.assignedRepairOrgName,
       quotation: quotation ?? this.quotation,
@@ -126,3 +130,4 @@ class RepairRequest {
     );
   }
 }
+

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:greenlink/core/constants/app_routes.dart';
-import 'package:greenlink/features/collections/models/collection_models.dart';
 import 'package:greenlink/features/collections/models/collection_operations_models.dart';
 import 'package:greenlink/features/collections/services/collections_controller.dart';
 import 'package:greenlink/features/demo/data/demo_personas_data.dart';
@@ -87,6 +86,90 @@ void main() {
             repairsController.requests.firstWhere((r) => r.id == 'REP-301');
         expect(rep301.status, RepairRequestStatus.approvedByCustomer);
         expect(rep301.quotation?.accepted, isTrue);
+      },
+    );
+
+    testWidgets(
+      'Household grinder request is visible to Repair Partner, respects org isolation, and syncs status back to Household',
+      (tester) async {
+        tester.view.physicalSize = const Size(1440, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        // 1. Household submits a Grinder repair request
+        demoSessionController.enterDemo(
+          perspective: DemoStakeholderPerspective.household,
+        );
+        final grinderId = repairsController.createRepairRequest(
+          itemCategory: RepairItemCategory.appliances,
+          itemName: 'Prestige Mixer Grinder',
+          problemNeeded: 'Jar coupler worn and motor sparks',
+          serviceAddress: 'Indiranagar, Bengaluru',
+          preferredServiceDate: DateTime.now().add(const Duration(days: 1)),
+          contactDetails: '+91 98450 11223',
+        );
+
+        // 2. Switch to Repair/Refurbishment Partner perspective & open /repairs
+        demoSessionController.switchPerspective(
+          DemoStakeholderPerspective.repairRefurbishmentPartner,
+        );
+        appRouter.go(AppRoutes.repairs);
+
+        await tester.pumpWidget(const GreenLinkApp());
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('partner_repairs_view')), findsOneWidget);
+        // Grinder appears in incoming available requests
+        expect(find.text('Prestige Mixer Grinder'), findsOneWidget);
+        // REP-298 (assigned to org-other-repair) must NOT appear for org-demo-repair
+        expect(find.text('Microwave Convection Oven'), findsNothing);
+
+        // 3. Repair Partner accepts the grinder request
+        await tester.ensureVisible(
+          find.byKey(Key('partner_accept_repair_$grinderId')),
+        );
+        await tester.tap(find.byKey(Key('partner_accept_repair_$grinderId')));
+        await tester.pumpAndSettle();
+
+        // Another organisation cannot accept an already-assigned request
+        const otherOrg = DemoOrganisationContext(
+          id: 'org-other-repair',
+          name: 'FixForward Appliance Guild',
+          city: 'Bengaluru',
+          roleSummary: 'Repair',
+          capabilities: ['Repair'],
+          materials: ['E-Waste'],
+          isVerified: true,
+          activeFocusSummary: 'Appliances',
+        );
+        expect(
+          repairsController.acceptRequestByPartner(
+            requestId: grinderId,
+            org: otherOrg,
+          ),
+          isFalse,
+        );
+
+        // 4. Switch back to Household perspective -> sees updated status & partner
+        demoSessionController.switchPerspective(
+          DemoStakeholderPerspective.household,
+        );
+        await tester.pumpAndSettle();
+
+        final grinderReq =
+            repairsController.requests.firstWhere((r) => r.id == grinderId);
+        expect(grinderReq.status, RepairRequestStatus.repairPartnerAssigned);
+        expect(grinderReq.assignedRepairOrgName, 'CircuitRestore Labs');
+        expect(find.text('Prestige Mixer Grinder'), findsOneWidget);
+        expect(find.text('REPAIR PARTNER ASSIGNED'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(Key('repair_card_$grinderId')),
+            matching:
+                find.text('Assigned Repair Partner: CircuitRestore Labs'),
+          ),
+          findsOneWidget,
+        );
       },
     );
   });
@@ -316,3 +399,4 @@ void main() {
     });
   });
 }
+

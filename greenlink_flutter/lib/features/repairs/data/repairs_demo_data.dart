@@ -14,12 +14,13 @@ abstract final class RepairsDemoData {
         preferredServiceDate: now.add(const Duration(days: 1)),
         contactDetails: '+91 98450 11223',
         status: RepairRequestStatus.quotationProvided,
-        assignedRepairOrgName: 'ReLoop Care & Repair Hub',
+        assignedRepairOrgId: 'org-demo-repair',
+        assignedRepairOrgName: 'CircuitRestore Labs',
         quotation: const RepairQuotation(
           amountInr: 2850,
           summary: 'OEM replacement battery cell + USB-C daughterboard reflow.',
           estimatedDays: 2,
-          providedByOrgName: 'ReLoop Care & Repair Hub',
+          providedByOrgName: 'CircuitRestore Labs',
         ),
         createdAt: now.subtract(const Duration(days: 1)),
         history: [
@@ -53,6 +54,7 @@ abstract final class RepairsDemoData {
         preferredServiceDate: now.subtract(const Duration(days: 5)),
         contactDetails: '+91 98450 11223',
         status: RepairRequestStatus.repairInProgress,
+        assignedRepairOrgId: 'org-other-repair',
         assignedRepairOrgName: 'FixForward Appliance Guild',
         quotation: const RepairQuotation(
           amountInr: 950,
@@ -86,3 +88,4 @@ abstract final class RepairsDemoData {
     ];
   }
 }
+

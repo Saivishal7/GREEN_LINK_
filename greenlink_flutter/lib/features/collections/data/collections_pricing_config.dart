@@ -108,3 +108,4 @@ abstract final class CollectionsPricingConfig {
     ];
   }
 }
+

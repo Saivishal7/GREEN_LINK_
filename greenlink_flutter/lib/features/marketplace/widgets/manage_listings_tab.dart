@@ -133,6 +133,12 @@ class _ManagedListingRow extends StatelessWidget {
                     style: AppTypography.eyebrow(color: AppColors.vermilion)
                         .copyWith(fontSize: 12),
                   ),
+                  if (listing.batchId.isNotEmpty)
+                    GlStatusBadge(
+                      key: Key('manage_batch_id_${listing.id}'),
+                      label: listing.batchId,
+                      tone: GlBadgeTone.ivory,
+                    ),
                   GlStatusBadge(
                     label: listing.status.label,
                     tone: listing.status == ListingStatus.published

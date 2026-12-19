@@ -149,22 +149,27 @@ class CollectionTransactionPanel extends StatelessWidget {
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                DropdownButton<CollectionTransactionType>(
-                  key: Key('col_tx_type_dropdown_${t.collectionRequestId}'),
-                  value: t.transactionType,
-                  items: [
-                    for (final type in CollectionTransactionType.values)
-                      DropdownMenuItem(
-                        value: type,
-                        child: Text(
-                          type.label,
-                          style: AppTypography.label(fontSize: 13),
+                SizedBox(
+                  width: 240,
+                  child: DropdownButton<CollectionTransactionType>(
+                    key: Key('col_tx_type_dropdown_${t.collectionRequestId}'),
+                    value: t.transactionType,
+                    isExpanded: true,
+                    items: [
+                      for (final type in CollectionTransactionType.values)
+                        DropdownMenuItem(
+                          value: type,
+                          child: Text(
+                            type.label,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.label(fontSize: 13),
+                          ),
                         ),
-                      ),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) onChangeType(v);
-                  },
+                    ],
+                    onChanged: (v) {
+                      if (v != null) onChangeType(v);
+                    },
+                  ),
                 ),
                 if (t.verifiedQuantity != null &&
                     t.paymentStatus != CollectionPaymentStatus.paid) ...[
@@ -239,3 +244,4 @@ class _TxField extends StatelessWidget {
     );
   }
 }
+

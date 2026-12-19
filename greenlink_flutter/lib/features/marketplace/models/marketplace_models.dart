@@ -93,6 +93,7 @@ class MaterialLocation {
 
 class MaterialListing {
   final String id;
+  final String batchId;
   final String name;
   final MaterialCategory category;
   final String description;
@@ -114,6 +115,7 @@ class MaterialListing {
 
   const MaterialListing({
     required this.id,
+    this.batchId = '',
     required this.name,
     required this.category,
     required this.description,
@@ -135,6 +137,7 @@ class MaterialListing {
   });
 
   MaterialListing copyWith({
+    String? batchId,
     String? name,
     MaterialCategory? category,
     String? description,
@@ -153,6 +156,7 @@ class MaterialListing {
   }) {
     return MaterialListing(
       id: id,
+      batchId: batchId ?? this.batchId,
       name: name ?? this.name,
       category: category ?? this.category,
       description: description ?? this.description,

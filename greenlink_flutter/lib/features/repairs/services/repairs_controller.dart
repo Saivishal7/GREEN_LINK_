@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../shared/widgets/gl_image_picker_field.dart';
+import '../../demo/models/demo_persona.dart';
 import '../data/repairs_demo_data.dart';
 import '../models/repair_models.dart';
 
@@ -11,6 +12,122 @@ class RepairsController extends ChangeNotifier {
   final List<RepairRequest> _requests = RepairsDemoData.initialRequests();
 
   List<RepairRequest> get requests => List.unmodifiable(_requests);
+
+  bool canHandleRepairs(DemoOrganisationContext org) {
+    const allowed = {'repair', 'refurbishment', 'verification'};
+    return org.capabilities.any((c) => allowed.contains(c.toLowerCase()));
+  }
+
+  /// Requests open to any repair organisation (unassigned & awaiting pickup/triage).
+  List<RepairRequest> availableRequestsForPartner() {
+    return _requests
+        .where(
+          (r) =>
+              r.assignedRepairOrgId == null &&
+              (r.status == RepairRequestStatus.submitted ||
+                  r.status == RepairRequestStatus.awaitingAssignment),
+        )
+        .toList();
+  }
+
+  /// Requests owned by [orgId].
+  List<RepairRequest> assignedRequestsForPartner(String orgId) {
+    return _requests.where((r) => r.assignedRepairOrgId == orgId).toList();
+  }
+
+  bool acceptRequestByPartner({
+    required String requestId,
+    required DemoOrganisationContext org,
+  }) {
+    if (!canHandleRepairs(org)) return false;
+    final idx = _requests.indexWhere((r) => r.id == requestId);
+    if (idx == -1) return false;
+    final req = _requests[idx];
+    if (req.assignedRepairOrgId != null && req.assignedRepairOrgId != org.id) {
+      return false;
+    }
+
+    final now = DateTime.now();
+    _requests[idx] = req.copyWith(
+      status: RepairRequestStatus.repairPartnerAssigned,
+      assignedRepairOrgId: org.id,
+      assignedRepairOrgName: org.name,
+      history: [
+        ...req.history,
+        RepairStatusHistory(
+          status: RepairRequestStatus.repairPartnerAssigned,
+          timestamp: now,
+          actorName: org.name,
+          note: 'Accepted by repair partner ${org.name}.',
+        ),
+      ],
+    );
+    notifyListeners();
+    return true;
+  }
+
+  bool provideQuotation({
+    required String requestId,
+    required DemoOrganisationContext org,
+    required int amountInr,
+    required String summary,
+    required int estimatedDays,
+  }) {
+    final idx = _requests.indexWhere((r) => r.id == requestId);
+    if (idx == -1) return false;
+    final req = _requests[idx];
+    if (req.assignedRepairOrgId != org.id) return false;
+
+    final now = DateTime.now();
+    _requests[idx] = req.copyWith(
+      status: RepairRequestStatus.quotationProvided,
+      quotation: RepairQuotation(
+        amountInr: amountInr,
+        summary: summary.trim(),
+        estimatedDays: estimatedDays,
+        providedByOrgName: org.name,
+      ),
+      history: [
+        ...req.history,
+        RepairStatusHistory(
+          status: RepairRequestStatus.quotationProvided,
+          timestamp: now,
+          actorName: org.name,
+          note: 'Quotation ₹$amountInr provided ($estimatedDays day(s)).',
+        ),
+      ],
+    );
+    notifyListeners();
+    return true;
+  }
+
+  bool advancePartnerRepairStatus({
+    required String requestId,
+    required DemoOrganisationContext org,
+    required RepairRequestStatus nextStatus,
+    String? note,
+  }) {
+    final idx = _requests.indexWhere((r) => r.id == requestId);
+    if (idx == -1) return false;
+    final req = _requests[idx];
+    if (req.assignedRepairOrgId != org.id) return false;
+
+    final now = DateTime.now();
+    _requests[idx] = req.copyWith(
+      status: nextStatus,
+      history: [
+        ...req.history,
+        RepairStatusHistory(
+          status: nextStatus,
+          timestamp: now,
+          actorName: org.name,
+          note: note ?? 'Status updated to ${nextStatus.label}.',
+        ),
+      ],
+    );
+    notifyListeners();
+    return true;
+  }
 
   String createRepairRequest({
     required RepairItemCategory itemCategory,
@@ -116,3 +233,4 @@ class RepairsController extends ChangeNotifier {
 }
 
 final RepairsController repairsController = RepairsController();
+

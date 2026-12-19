@@ -198,15 +198,16 @@ class _RepairRequestDialogState extends State<RepairRequestDialog> {
                       AuthValidators.requiredField(v, 'Contact details'),
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 10,
+                  runSpacing: 8,
                   children: [
                     GlButton(
                       label: 'Cancel',
                       variant: GlButtonVariant.outline,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
-                    const SizedBox(width: 10),
                     GlButton(
                       key: const Key('repair_submit_btn'),
                       label: 'Submit Repair Request',
@@ -222,3 +223,4 @@ class _RepairRequestDialogState extends State<RepairRequestDialog> {
     );
   }
 }
+

@@ -193,15 +193,16 @@ class _AssignCollectorAndScheduleDialogState
                 maxLines: 2,
               ),
               const SizedBox(height: AppTokens.spaceLg),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   GlButton(
                     label: 'Cancel',
                     variant: GlButtonVariant.outline,
                     onPressed: () => Navigator.of(context).pop(),
                   ),
-                  const SizedBox(width: 8),
                   GlButton(
                     key: const Key('col_assign_schedule_confirm'),
                     label: widget.isReschedule ? 'Save Schedule' : 'Confirm',
@@ -350,15 +351,16 @@ class _RecordCollectionCompletionDialogState
                   label: 'Handover Notes (Optional)',
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     GlButton(
                       label: 'Cancel',
                       variant: GlButtonVariant.outline,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
-                    const SizedBox(width: 8),
                     GlButton(
                       key: const Key('col_confirm_collected_btn'),
                       label: 'Confirm Collected',
@@ -491,15 +493,16 @@ class _RecordPaymentDialogState extends State<RecordPaymentDialog> {
                   label: 'Reference / Note (Optional)',
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     GlButton(
                       label: 'Cancel',
                       variant: GlButtonVariant.outline,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
-                    const SizedBox(width: 8),
                     GlButton(
                       key: const Key('col_payment_submit_btn'),
                       label: 'Save Payment',
@@ -526,3 +529,4 @@ class _RecordPaymentDialogState extends State<RecordPaymentDialog> {
     );
   }
 }
+

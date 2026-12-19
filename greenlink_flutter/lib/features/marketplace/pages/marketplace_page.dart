@@ -130,7 +130,7 @@ class _MarketplacePageState extends State<MarketplacePage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Listing "${created.name}" saved as ${created.status.label}.',
+            'Listing "${created.name}" saved (${created.status.label}) • Batch ID: ${created.batchId}',
           ),
         ),
       );

@@ -85,7 +85,9 @@ class ListingCard extends StatelessWidget {
                         ).copyWith(fontSize: 12),
                       ),
                       Text(
-                        listing.id,
+                        listing.batchId.isNotEmpty
+                            ? '${listing.id} • ${listing.batchId}'
+                            : listing.id,
                         style: AppTypography.label(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/utils/validators.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../theme/app_typography.dart';
@@ -8,6 +7,7 @@ import '../../demo/models/demo_persona.dart';
 import '../../map_explorer/models/selected_location_result.dart';
 import '../../map_explorer/widgets/gl_location_picker.dart';
 import '../models/marketplace_models.dart';
+import '../services/marketplace_controller.dart';
 
 /// Create or edit a recovered material listing in Demo Mode.
 class ListingFormDialog extends StatefulWidget {
@@ -104,6 +104,13 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
     return null;
   }
 
+  String? _nonNegativePrice(String? v, String label) {
+    if (v == null || v.trim().isEmpty) return '$label is required';
+    final parsed = double.tryParse(v.trim());
+    if (parsed == null || parsed < 0) return 'Enter a valid non-negative price';
+    return null;
+  }
+
   void _save(ListingStatus targetStatus) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -115,7 +122,21 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
         : null;
 
     final existing = widget.existing;
-    final city = _cityCtrl.text.trim();
+    final rawName = _nameCtrl.text.trim();
+    final listingName = rawName.isNotEmpty ? rawName : '${_category.label} Lot';
+    final unit = _unitCtrl.text.trim().isNotEmpty ? _unitCtrl.text.trim() : 'kg';
+    final grade =
+        _gradeCtrl.text.trim().isNotEmpty ? _gradeCtrl.text.trim() : 'Standard';
+    final sourceInfo = _sourceCtrl.text.trim().isNotEmpty
+        ? _sourceCtrl.text.trim()
+        : 'Direct Supply';
+    final recoveryMethod = _methodCtrl.text.trim().isNotEmpty
+        ? _methodCtrl.text.trim()
+        : 'Sorted Lot';
+    final rawCity = _cityCtrl.text.trim();
+    final city = rawCity.isNotEmpty
+        ? rawCity
+        : widget.activeOrg.city.split(',').first.trim();
     final location = MaterialLocation(
       facilityName: _pickedLocation?.address.isNotEmpty == true
           ? _pickedLocation!.address
@@ -142,33 +163,34 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
 
     final result = existing != null
         ? existing.copyWith(
-            name: _nameCtrl.text.trim(),
+            name: listingName,
             category: _category,
             description: _descCtrl.text.trim(),
             quantity: qty,
-            unit: _unitCtrl.text.trim(),
-            grade: _gradeCtrl.text.trim(),
+            unit: unit,
+            grade: grade,
             purityPercent: purity,
             clearPurity: purity == null,
             processingStatus: _processingStatus,
-            sourceMaterialInfo: _sourceCtrl.text.trim(),
-            recoveryMethod: _methodCtrl.text.trim(),
+            sourceMaterialInfo: sourceInfo,
+            recoveryMethod: recoveryMethod,
             location: location,
             indicativePricePerUnitInr: price,
             status: targetStatus,
           )
         : MaterialListing(
             id: 'MAT-${DateTime.now().millisecondsSinceEpoch % 10000}',
-            name: _nameCtrl.text.trim(),
+            batchId: marketplaceController.generateBatchId(),
+            name: listingName,
             category: _category,
             description: _descCtrl.text.trim(),
             quantity: qty,
-            unit: _unitCtrl.text.trim(),
-            grade: _gradeCtrl.text.trim(),
+            unit: unit,
+            grade: grade,
             purityPercent: purity,
             processingStatus: _processingStatus,
-            sourceMaterialInfo: _sourceCtrl.text.trim(),
-            recoveryMethod: _methodCtrl.text.trim(),
+            sourceMaterialInfo: sourceInfo,
+            recoveryMethod: recoveryMethod,
             sellerOrgId: widget.activeOrg.id,
             sellerOrgName: widget.activeOrg.name,
             location: location,
@@ -205,20 +227,21 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                 GlTextField(
                   key: const Key('listing_name_field'),
                   controller: _nameCtrl,
-                  label: 'Material Name',
+                  label: 'Material Name / Title (Optional)',
                   hintText: 'e.g. Shredded Copper Winding Wire',
-                  validator: (v) =>
-                      AuthValidators.requiredField(v, 'Material name'),
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 Text(
-                  'CATEGORY',
+                  'MATERIAL TYPE *',
                   style: AppTypography.eyebrow().copyWith(fontSize: 12.5),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<MaterialCategory>(
+                  key: const Key('listing_category_dropdown'),
                   initialValue: _category,
                   isExpanded: true,
+                  validator: (v) =>
+                      v == null ? 'Material type is required' : null,
                   items: [
                     for (final c in MaterialCategory.values)
                       DropdownMenuItem(value: c, child: Text(c.label)),
@@ -259,9 +282,8 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                       child: GlTextField(
                         key: const Key('listing_unit_field'),
                         controller: _unitCtrl,
-                        label: 'Unit',
+                        label: 'Unit (Optional)',
                         hintText: 'kg / units / tonnes',
-                        validator: (v) => AuthValidators.requiredField(v, 'Unit'),
                       ),
                     ),
                   ],
@@ -273,9 +295,7 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                       child: GlTextField(
                         key: const Key('listing_grade_field'),
                         controller: _gradeCtrl,
-                        label: 'Material Grade',
-                        validator: (v) =>
-                            AuthValidators.requiredField(v, 'Grade'),
+                        label: 'Material Grade (Optional)',
                       ),
                     ),
                     if (_category.supportsPurityPercent) ...[
@@ -313,32 +333,27 @@ class _ListingFormDialogState extends State<ListingFormDialog> {
                 GlTextField(
                   key: const Key('listing_price_field'),
                   controller: _priceCtrl,
-                  label: 'Indicative Price per Unit (₹)',
+                  label: 'Indicative Price per Unit (₹) *',
                   keyboardType: TextInputType.number,
-                  validator: (v) => _positiveNumber(v, 'Indicative price'),
+                  validator: (v) => _nonNegativePrice(v, 'Price'),
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 GlTextField(
                   key: const Key('listing_source_field'),
                   controller: _sourceCtrl,
-                  label: 'Source Material Info',
-                  validator: (v) =>
-                      AuthValidators.requiredField(v, 'Source info'),
+                  label: 'Source Material Info (Optional)',
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 GlTextField(
                   key: const Key('listing_method_field'),
                   controller: _methodCtrl,
-                  label: 'Recovery Method',
-                  validator: (v) =>
-                      AuthValidators.requiredField(v, 'Recovery method'),
+                  label: 'Recovery Method (Optional)',
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 GlTextField(
                   key: const Key('listing_city_field'),
                   controller: _cityCtrl,
-                  label: 'Facility City',
-                  validator: (v) => AuthValidators.requiredField(v, 'City'),
+                  label: 'Facility City (Optional)',
                 ),
                 const SizedBox(height: 8),
                 Wrap(

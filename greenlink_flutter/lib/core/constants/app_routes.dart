@@ -22,4 +22,12 @@ abstract final class AppRoutes {
   static const String notifications = '/notifications';
   static const String rewards = '/rewards';
   static const String repairs = '/repairs';
+
+  // Admin Material Intelligence
+  static const String adminRegistry = '/admin/registry';
+  static const String adminPassport = '/admin/passport/:batchId';
+  static const String adminTransactions = '/admin/transactions';
+  static const String adminInvestigations = '/admin/investigations';
+  static const String adminVerification = '/admin/verification';
+  static const String adminAudit = '/admin/audit';
 }

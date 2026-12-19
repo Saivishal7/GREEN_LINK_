@@ -1,6 +1,12 @@
 import 'package:go_router/go_router.dart';
 
 import '../core/constants/app_routes.dart';
+import '../features/admin/pages/admin_audit_page.dart';
+import '../features/admin/pages/admin_batch_registry_page.dart';
+import '../features/admin/pages/admin_investigations_page.dart';
+import '../features/admin/pages/admin_transactions_page.dart';
+import '../features/admin/pages/admin_verification_page.dart';
+import '../features/admin/pages/material_passport_page.dart';
 import '../features/auth/pages/forgot_password_page.dart';
 import '../features/auth/pages/login_page.dart';
 import '../features/auth/pages/register_page.dart';
@@ -127,6 +133,33 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.repairs,
           builder: (context, state) => const HouseholdRepairsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.adminRegistry,
+          builder: (context, state) => const AdminBatchRegistryPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.adminPassport,
+          builder: (context, state) {
+            final batchId = state.pathParameters['batchId'] ?? '';
+            return MaterialPassportPage(batchId: batchId);
+          },
+        ),
+        GoRoute(
+          path: AppRoutes.adminTransactions,
+          builder: (context, state) => const AdminTransactionsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.adminInvestigations,
+          builder: (context, state) => const AdminInvestigationsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.adminVerification,
+          builder: (context, state) => const AdminVerificationPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.adminAudit,
+          builder: (context, state) => const AdminAuditPage(),
         ),
       ],
     ),

@@ -77,13 +77,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Available Lots & Purchase Enquiries'), findsOneWidget);
 
-      // 7. Platform Administrator
+      // 7. Platform Administrator (Dedicated Admin Material Intelligence)
       demoSessionController.switchPerspective(
         DemoStakeholderPerspective.platformAdmin,
       );
       await tester.pumpAndSettle();
-      expect(find.text('Network Verification & Activity'), findsOneWidget);
-      expect(find.text('Total Organisations'), findsOneWidget);
+      expect(find.byKey(const Key('admin_overview_page')), findsOneWidget);
+      expect(
+        find.text('Material Custody, Passport & Risk Monitor'),
+        findsOneWidget,
+      );
 
       // No revenue estimator or monetization leaks inside operational dashboard
       expect(find.text('What Could GreenLink Earn?'), findsNothing);

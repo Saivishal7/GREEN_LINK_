@@ -287,7 +287,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                       child: const GlSectionHeader(
                         eyebrow: 'Collection Management • Active Operations',
                         badgeTone: GlBadgeTone.vermilion,
-                        title: 'Material Reporting & Collection Operations',
+                        title: 'Material Reporting & Collection Coordination',
                         subtitle:
                             'Accept requests at the organisation level, assign internal collectors, verify quantities, and track payment settlements.',
                       ),

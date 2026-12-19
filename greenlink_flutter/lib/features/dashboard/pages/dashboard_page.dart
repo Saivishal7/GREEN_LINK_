@@ -7,6 +7,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../theme/app_typography.dart';
+import '../../admin/pages/admin_overview_page.dart';
 import '../../demo/demo_session_controller.dart';
 import '../../demo/models/demo_persona.dart';
 import '../../household/widgets/household_home_view.dart';
@@ -47,6 +48,9 @@ class DashboardPage extends StatelessWidget {
             final org = demoSessionController.activeOrganisation;
             if (perspective == DemoStakeholderPerspective.household) {
               return HouseholdHomeView(household: org);
+            }
+            if (perspective == DemoStakeholderPerspective.platformAdmin) {
+              return const AdminOverviewPage();
             }
             final metrics = DashboardDemoData.metricsFor(org, perspective);
             final actions = DashboardDemoData.quickActionsFor(org, perspective);
